@@ -1,0 +1,11 @@
+{% extends "layout" %}
+
+{% block content %}
+<div class="band">
+    <div class="wrap slow">
+        <h1 class="display display-mid">{{ __("Please slow down") }}</h1>
+        <p class="lead">{{ __("You have sent a few things in a short time. Please wait a minute and try again.") }}</p>
+        <p><a href="/" class="btn">{{ __("Back to home") }}</a></p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs what CI runs before anything is pushed. Pushes that only delete a branch are skipped.
+set -euo pipefail
+
+while read -r _ local_sha _ _; do
+    [[ "$local_sha" =~ ^0+$ ]] || needed=1
+done
+[[ -n "${needed:-}" ]] || exit 0
+
+# Git sets these for a hook, and they would point the checks' own git calls at the wrong place.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+exec "$(git rev-parse --show-toplevel)/bin/check"

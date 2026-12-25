@@ -1,0 +1,20 @@
+<footer id="contact" class="foot">
+    <div class="wrap foot-grid">
+        <div>
+            <p class="foot-name">{{ setting.site_name }}</p>
+            <p><a href="tel:{{ setting.company_phone|replace(" ", "") }}">{{ setting.company_phone }}</a></p>
+            <p><a href="mailto:{{ setting.company_email }}">{{ setting.company_email }}</a></p>
+            {% if setting.company_address %}<p>{{ setting.company_address }}</p>{% endif %}
+        </div>
+        {% if setting.facebook_enable or setting.instagram_enable or setting.twitter_enable or setting.whatsapp_enable %}
+            <ul class="foot-links">
+                {% for network in ["facebook", "instagram", "twitter", "whatsapp"] %}
+                    {% if setting[network ~ "_enable"] %}
+                        <li><a href="{{ setting[network ~ "_link"] }}" target="_blank" rel="noopener noreferrer">{{ {"facebook": "Facebook", "instagram": "Instagram", "twitter": "Twitter", "whatsapp": "WhatsApp"}[network] }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if demo %}<p class="foot-demo">{{ __("Demo site. Tours are made up.") }}</p>{% endif %}
+    </div>
+</footer>

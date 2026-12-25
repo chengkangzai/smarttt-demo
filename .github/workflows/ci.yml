@@ -1,0 +1,84 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    checks:
+        name: Checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: smarttt
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd "mysqladmin ping -h 127.0.0.1 -ppassword"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 20
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+            # Debug info for every test binary fills the runner's disk.
+            CARGO_PROFILE_DEV_DEBUG: 0
+            DB_CONNECTION: mysql
+            DATABASE_URL: mysql://root:password@127.0.0.1:3306/smarttt
+        steps:
+            # The test binaries need more than the runner has free. Nothing waits for this.
+            - name: Make room for the test binaries in the background
+              run: nohup sudo rm -rf /usr/local/lib/android /usr/share/dotnet > /dev/null 2>&1 &
+
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Install frontend dependencies
+              run: npm ci
+
+            - name: Typecheck the frontend
+              run: bin/check types
+
+            - name: Lint and format the frontend
+              run: bin/check frontend
+
+            - name: Build assets
+              run: bin/check assets
+
+            - uses: dtolnay/rust-toolchain@stable
+              with:
+                  components: rustfmt, clippy
+
+            - name: Check Rust formatting
+              run: bin/check format
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  cache-on-failure: true
+                  save-if: ${{ github.ref == 'refs/heads/main' }}
+
+            - name: Lint Rust
+              run: bin/check lint
+
+            - name: Test
+              run: bin/check tests
+
+            - name: Show the disk space left
+              if: always()
+              run: df -h / && du -sh target

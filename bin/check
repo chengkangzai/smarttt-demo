@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Every check CI runs, in the same order. CI calls this file one step at a time, so add new checks here.
+# usage: bin/check          all steps
+#        bin/check <step>…  only these
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+types() { npm run types:check; }
+frontend() { npm run check; }
+assets() { npm run build; }
+format() { cargo fmt --check; }
+lint() { cargo clippy --all-targets --locked -- -D warnings; }
+
+# Runs as in CI, where there is no `.env`: only the database address is taken from it.
+tests() (
+    if [[ -f .env && ! -e .env.testing ]]; then
+        if [[ -z "${DATABASE_URL:-}" ]]; then
+            DATABASE_URL="$(sed -n 's/^DATABASE_URL=//p' .env | tail -1 | tr -d "\"'")"
+            export DATABASE_URL
+        fi
+        trap 'rm -f .env.testing' EXIT
+        : > .env.testing
+    fi
+    cargo test --locked --no-fail-fast
+)
+
+steps=("$@")
+[[ $# -gt 0 ]] || steps=(types frontend assets format lint tests)
+
+for step in "${steps[@]}"; do
+    case "$step" in
+        types | frontend | assets | format | lint | tests) ;;
+        *) echo "bin/check: no step named '$step'" >&2 && exit 2 ;;
+    esac
+    echo "▸ $step"
+    "$step"
+done

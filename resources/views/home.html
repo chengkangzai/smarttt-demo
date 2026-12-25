@@ -1,0 +1,100 @@
+{% extends "layout" %}
+
+{% macro field(name, label, required=false) %}
+    <div class="field">
+        <label for="{{ name }}">{{ label }}</label>
+        {{ caller() }}
+        {% if error(name) %}<p id="{{ name }}-error" class="field-error" role="alert">{{ error(name) }}</p>{% endif %}
+    </div>
+{% endmacro %}
+
+{% block content %}
+    {% set first = tours[0] %}
+    <div class="band">
+        <div class="wrap hero">
+            <div class="hero-main">
+                <h1 class="display">{{ (__("Next departures from Kuala Lumpur") if departing else __("Where to next from Kuala Lumpur?"))|replace(" Lumpur", "\u00a0Lumpur") }}</h1>
+                {% if tours %}
+                <ul id="tours" class="board{% if departing %} board-priced{% endif %}" data-board>
+                    {% for tour in tours %}
+                        <li>
+                            <a href="/tours/{{ tour.slug|urlencode }}" data-board-row{% if loop.first %} data-chosen{% endif %}
+                                data-photo="{{ tour.thumbnail_url }}" data-alt="{{ __("Photo of :name", name=tour.name) }}"
+                                data-line="{{ tour.first_highlight }}">
+                                <span class="cell-where">{% if tour.next %}{{ tour.next.date }}{% else %}{{ tour.countries|join(", ") }}{% endif %}</span>
+                                <span class="cell-name">{{ tour.name }}</span>
+                                <span class="cell-days">{{ trans_choice(tour.days, ":count day", ":count days") }}</span>
+                                {% if tour.next %}<span class="cell-price">{{ tour.next.price }}</span>{% endif %}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <p class="board-end"><a class="btn" href="/tours/search">{{ __("All tours") }}</a></p>
+            </div>
+            {% if first %}
+                <aside class="panel">
+                    <div class="panel-photo">
+                        <img id="panel-photo" {% if first.thumbnail_url %}src="{{ first.thumbnail_url }}"{% else %}hidden{% endif %} alt="{{ __("Photo of :name", name=first.name) }}" width="1024" height="683">
+                    </div>
+                    <div class="panel-text">
+                        <p id="panel-line">{{ first.first_highlight }}</p>
+                        <a id="panel-link" href="/tours/{{ first.slug|urlencode }}" class="btn btn-yellow">{{ __("See the itinerary") }}</a>
+                    </div>
+                </aside>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="wrap pair">
+        <section aria-labelledby="search-title">
+            <h2 id="search-title" class="title">{{ __("Know where you want to go?") }}</h2>
+            <form action="/tours/search" method="GET" class="search">
+                <label for="q">{{ __("City, country or tour code") }}</label>
+                <input type="text" id="q" name="q" autocomplete="off">
+                <button type="submit" class="btn">{{ __("Find tours") }}</button>
+            </form>
+        </section>
+        {% if feedbacks %}
+            <section id="reviews" aria-labelledby="reviews-title">
+                <h2 id="reviews-title" class="title">{{ __("What travellers said") }}</h2>
+                {% for feedback in feedbacks[:1] %}
+                    <blockquote><p>{{ feedback.content }}</p><p class="who">{{ feedback.name or __("Anonymous") }}</p></blockquote>
+                {% endfor %}
+                {% if feedbacks|length > 1 %}
+                    <details class="more">
+                        <summary>{{ __("More from travellers") }}</summary>
+                        {% for feedback in feedbacks[1:] %}
+                            <blockquote><p>{{ feedback.content }}</p><p class="who">{{ feedback.name or __("Anonymous") }}</p></blockquote>
+                        {% endfor %}
+                    </details>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+
+    <div class="wrap">
+        <section id="feedback" class="tell" aria-labelledby="feedback-title">
+            <div>
+                <h2 id="feedback-title" class="title">{{ __("Tell us how it went") }}</h2>
+                {% if session("status") %}
+                    <p class="thanks" role="status"><strong>{{ __("Thank you!") }}</strong> {{ session("status") }}</p>
+                {% endif %}
+            </div>
+            <form action="/feedback" method="POST">
+                {{ csrf_field() }}
+                <div class="trap" aria-hidden="true">
+                    <label for="website">Website</label>
+                    <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
+                </div>
+                {% call field("name", __("Name")) %}
+                    <input type="text" id="name" name="name" value="{{ old("name") }}" maxlength="255"{% if error("name") %} aria-invalid="true" aria-describedby="name-error"{% endif %}>
+                {% endcall %}
+                {% call field("content", __("Your feedback")) %}
+                    <textarea id="content" name="content" rows="5" required maxlength="5000"{% if error("content") %} aria-invalid="true" aria-describedby="content-error"{% endif %}>{{ old("content") }}</textarea>
+                {% endcall %}
+                <button type="submit" class="btn">{{ __("Send feedback") }}</button>
+            </form>
+        </section>
+    </div>
+{% endblock %}

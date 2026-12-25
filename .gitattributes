@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.rs diff=rust
+
+/CONTRIBUTING.md export-ignore
+
+/resources/fonts/*.ttf binary
+/resources/fonts/*.otf binary

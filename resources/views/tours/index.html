@@ -1,0 +1,57 @@
+{% extends "layout" %}
+
+{% block content %}
+    <div class="band">
+        <div class="wrap find">
+            <form action="/tours/search" method="GET" class="search search-wide">
+                <div class="search-q">
+                    <label for="q">{{ __("City, country or tour code") }}</label>
+                    <input type="text" id="q" name="q" value="{{ q }}" autocomplete="off">
+                </div>
+                <div class="search-c">
+                    <label for="category">{{ __("Category") }}</label>
+                    <select id="category" name="category">
+                        <option value="">{{ __("All") }}</option>
+                        {% for option in categories %}
+                            <option value="{{ option }}"{% if option == category %} selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <button type="submit" class="btn">{{ __("Find tours") }}</button>
+            </form>
+            {% if total %}
+                <h1 class="display display-mid">{{ trans_choice(total, ":count tour", ":count tours") }}</h1>
+            {% else %}
+                <h1 class="display display-mid">{{ __("No tours match") }}</h1>
+                <p class="all-link"><a class="btn" href="/tours/search">{{ __("All tours") }}</a></p>
+            {% endif %}
+        </div>
+    </div>
+    {% if tours %}
+        <div class="wrap results">
+            <ul class="board board-photos">
+                {% for tour in tours %}
+                    <li>
+                        <a href="/tours/{{ tour.slug|urlencode }}" data-board-row>
+                            <span class="cell-photo">
+                                {% if tour.thumbnail_url %}<img src="{{ tour.thumbnail_url }}" alt="{{ __("Photo of :name", name=tour.name) }}" width="1024" height="683"{% if loop.index > 2 %} loading="lazy"{% endif %}>{% endif %}
+                            </span>
+                            <span class="cell-info">
+                                <span class="cell-where">{{ tour.countries|join(", ") }}</span>
+                                <span class="cell-name">{{ tour.name }}</span>
+                                <span class="cell-code">{{ tour.tour_code }}</span>
+                            </span>
+                            <span class="cell-days">{{ trans_choice(tour.days, ":count day", ":count days") }}</span>
+                            {% if tour.next %}
+                                <span class="cell-next"><span class="cell-date">{{ tour.next.date }}</span><span class="cell-price">{{ tour.next.price }}</span></span>
+                            {% endif %}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if more_limit %}
+                <p class="board-end"><a class="btn" href="/tours/search?q={{ q|urlencode }}&amp;category={{ category|urlencode }}&amp;limit={{ more_limit }}">{{ __("Show more tours") }}</a></p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

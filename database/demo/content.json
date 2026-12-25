@@ -1,0 +1,2478 @@
+{
+    "tours": [
+        {
+            "id": 1,
+            "tour_code": "DEMO_BALI_GATE",
+            "name": "Bali Temples and Rice Terraces",
+            "slug": "bali-temples-and-rice-terraces",
+            "category": "Southeast Asia",
+            "days": 5,
+            "nights": 4,
+            "is_active": true,
+            "created_at": "2026-11-02 09:00:00",
+            "deleted_at": null,
+            "countries": ["Indonesia"],
+            "packages": [
+                {
+                    "day": 7,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 218000,
+                            "seats": 10
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 174000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 294000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9101",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "MH 9102",
+                            "airline": "MH",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "13:30"],
+                            "arrives": [4, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                },
+                {
+                    "day": 52,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 231000,
+                            "seats": 14
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 185000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 312000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "AK 9111",
+                            "airline": "AK",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "AK 9112",
+                            "airline": "AK",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "13:30"],
+                            "arrives": [4, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                },
+                {
+                    "day": 101,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 244000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 195000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 329000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "OD 9121",
+                            "airline": "OD",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "OD 9122",
+                            "airline": "OD",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "13:30"],
+                            "arrives": [4, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 1,
+                    "place": "Pura Lempuyang",
+                    "description": "Climb to the famous split gate early in the morning, when the air is cool and Mount Agung often shows itself behind it.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 2,
+                    "place": "Tegallalang Rice Terraces",
+                    "description": "Walk the narrow paths between bright green steps of rice and watch farmers tend the fields the way they have for generations.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 3,
+                    "place": "Ubud",
+                    "description": "Spend an easy afternoon in the town's small streets, full of craft shops, galleries and quiet cafes.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 4,
+                    "place": "Tirta Empul",
+                    "description": "See the spring-fed bathing pools where locals come to pray and bless themselves with the clear water.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 5,
+                    "place": "Tanah Lot",
+                    "description": "End the day at the sea temple on its rock, best seen at sunset as the tide comes in.",
+                    "order": 5,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/bali-gate.jpg",
+            "itinerary_path": "itineraries/bali-temples-and-rice-terraces.pdf"
+        },
+        {
+            "id": 2,
+            "tour_code": "DEMO_BALI_LAKE",
+            "name": "Bali Highlands and Lake Temple",
+            "slug": "bali-highlands-and-lake-temple",
+            "category": "Southeast Asia",
+            "days": 4,
+            "nights": 3,
+            "is_active": true,
+            "created_at": "2026-11-03 10:30:00",
+            "deleted_at": null,
+            "countries": ["Indonesia"],
+            "packages": [
+                {
+                    "day": 45,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 178000,
+                            "seats": 14
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 142000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 240000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "AK 9131",
+                            "airline": "AK",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "AK 9132",
+                            "airline": "AK",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [3, "13:30"],
+                            "arrives": [3, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                },
+                {
+                    "day": 74,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 189000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 151000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 255000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9141",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "MH 9142",
+                            "airline": "MH",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [3, "13:30"],
+                            "arrives": [3, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 6,
+                    "place": "Pura Ulun Danu Beratan",
+                    "description": "Visit the temple that seems to float on Lake Beratan, with misty hills all around it.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 7,
+                    "place": "Bedugul",
+                    "description": "Stroll through the cool highland market for strawberries, local fruit and fresh flowers.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 8,
+                    "place": "Jatiluwih Rice Terraces",
+                    "description": "Take in wide views of terraced fields that stretch down the valley as far as you can see.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 9,
+                    "place": "Gitgit Waterfall",
+                    "description": "Follow a short jungle trail to a tall waterfall and feel the spray on a warm day.",
+                    "order": 4,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/bali-lake-temple.jpg",
+            "itinerary_path": "itineraries/bali-highlands-and-lake-temple.pdf"
+        },
+        {
+            "id": 3,
+            "tour_code": "DEMO_BALI_OFFERINGS",
+            "name": "Bali Culture and Daily Life",
+            "slug": "bali-culture-and-daily-life",
+            "category": "Southeast Asia",
+            "days": 6,
+            "nights": 5,
+            "is_active": true,
+            "created_at": "2026-11-04 14:15:00",
+            "deleted_at": null,
+            "countries": ["Indonesia"],
+            "packages": [
+                {
+                    "day": 56,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 248000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 198000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 335000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "OD 9151",
+                            "airline": "OD",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "OD 9152",
+                            "airline": "OD",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:30"],
+                            "arrives": [5, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                },
+                {
+                    "day": 95,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 263000,
+                            "seats": 16
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 210000,
+                            "seats": 5
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 355000,
+                            "seats": 4
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9161",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "MH 9162",
+                            "airline": "MH",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:30"],
+                            "arrives": [5, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                },
+                {
+                    "day": 135,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 278000,
+                            "seats": 9
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 222000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 375000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "AK 9171",
+                            "airline": "AK",
+                            "from": "KUL",
+                            "to": "DPS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:15"],
+                            "arrives": [0, "12:25"],
+                            "price_sen": 42000
+                        },
+                        {
+                            "number": "AK 9172",
+                            "airline": "AK",
+                            "from": "DPS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:30"],
+                            "arrives": [5, "16:40"],
+                            "price_sen": 42000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 10,
+                    "place": "Ubud Market",
+                    "description": "Wander the morning market and see the small palm-leaf offerings being made and sold for the day.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 11,
+                    "place": "Penglipuran Village",
+                    "description": "Walk down the tidy main lane of a traditional village where every family compound follows the same old layout.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 12,
+                    "place": "Goa Gajah",
+                    "description": "Step into the small cave temple with its carved entrance and explore the gardens and pools nearby.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 13,
+                    "place": "Sidemen Valley",
+                    "description": "Enjoy a slow day in a green valley where weaving and farming still set the pace of life.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 14,
+                    "place": "Besakih Temple",
+                    "description": "Visit the largest temple complex on the island, built in terraces on the slope of Mount Agung.",
+                    "order": 5,
+                    "deleted_at": null
+                },
+                {
+                    "id": 15,
+                    "place": "Sanur Beach",
+                    "description": "Finish with a calm morning on the beach path, a good place for a last swim or a bike ride.",
+                    "order": 6,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/bali-offerings.jpg",
+            "itinerary_path": "itineraries/bali-culture-and-daily-life.pdf"
+        },
+        {
+            "id": 4,
+            "tour_code": "DEMO_HA_LONG_BAY",
+            "name": "Ha Long Bay and Hanoi",
+            "slug": "ha-long-bay-and-hanoi",
+            "category": "Southeast Asia",
+            "days": 4,
+            "nights": 3,
+            "is_active": true,
+            "created_at": "2026-11-05 08:45:00",
+            "deleted_at": null,
+            "countries": ["Vietnam"],
+            "packages": [
+                {
+                    "day": 12,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 198000,
+                            "seats": 16
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 158000,
+                            "seats": 5
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 267000,
+                            "seats": 4
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "VN 9301",
+                            "airline": "VN",
+                            "from": "KUL",
+                            "to": "HAN",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:40"],
+                            "arrives": [0, "12:00"],
+                            "price_sen": 52000
+                        },
+                        {
+                            "number": "VN 9302",
+                            "airline": "VN",
+                            "from": "HAN",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [3, "13:10"],
+                            "arrives": [3, "17:40"],
+                            "price_sen": 52000
+                        }
+                    ]
+                },
+                {
+                    "day": 44,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 210000,
+                            "seats": 9
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 168000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 284000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9311",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "HAN",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:40"],
+                            "arrives": [0, "12:00"],
+                            "price_sen": 52000
+                        },
+                        {
+                            "number": "MH 9312",
+                            "airline": "MH",
+                            "from": "HAN",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [3, "13:10"],
+                            "arrives": [3, "17:40"],
+                            "price_sen": 52000
+                        }
+                    ]
+                },
+                {
+                    "day": 86,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 222000,
+                            "seats": 11
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 178000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 300000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "AK 9321",
+                            "airline": "AK",
+                            "from": "KUL",
+                            "to": "HAN",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "09:40"],
+                            "arrives": [0, "12:00"],
+                            "price_sen": 52000
+                        },
+                        {
+                            "number": "AK 9322",
+                            "airline": "AK",
+                            "from": "HAN",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [3, "13:10"],
+                            "arrives": [3, "17:40"],
+                            "price_sen": 52000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 16,
+                    "place": "Hanoi Old Quarter",
+                    "description": "Find your way through busy streets where each one was once known for a single trade.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 17,
+                    "place": "Hoan Kiem Lake",
+                    "description": "Take an evening walk around the lake and cross the red bridge to the small temple on the water.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 18,
+                    "place": "Ha Long Bay",
+                    "description": "Cruise between hundreds of limestone islands rising straight out of green water.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 19,
+                    "place": "Sung Sot Cave",
+                    "description": "Walk through the large chambers of one of the bay's best known caves.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 20,
+                    "place": "Ti Top Island",
+                    "description": "Climb the steps to the lookout for a wide view over the bay, or relax on the small beach below.",
+                    "order": 5,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/ha-long-bay.jpg",
+            "itinerary_path": "itineraries/ha-long-bay-and-hanoi.pdf"
+        },
+        {
+            "id": 5,
+            "tour_code": "DEMO_TAIPEI",
+            "name": "Taipei City and Hot Springs",
+            "slug": "taipei-city-and-hot-springs",
+            "category": "Asia",
+            "days": 5,
+            "nights": 4,
+            "is_active": true,
+            "created_at": "2026-11-06 11:20:00",
+            "deleted_at": null,
+            "countries": ["Taiwan"],
+            "packages": [
+                {
+                    "day": 18,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 269000,
+                            "seats": 9
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 215000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 363000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "BR 9501",
+                            "airline": "BR",
+                            "from": "KUL",
+                            "to": "TPE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:30"],
+                            "arrives": [0, "13:00"],
+                            "price_sen": 79000
+                        },
+                        {
+                            "number": "BR 9502",
+                            "airline": "BR",
+                            "from": "TPE",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "14:30"],
+                            "arrives": [4, "19:15"],
+                            "price_sen": 79000
+                        }
+                    ]
+                },
+                {
+                    "day": 49,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 285000,
+                            "seats": 11
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 228000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 385000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "CI 9511",
+                            "airline": "CI",
+                            "from": "KUL",
+                            "to": "TPE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:30"],
+                            "arrives": [0, "13:00"],
+                            "price_sen": 79000
+                        },
+                        {
+                            "number": "CI 9512",
+                            "airline": "CI",
+                            "from": "TPE",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "14:30"],
+                            "arrives": [4, "19:15"],
+                            "price_sen": 79000
+                        }
+                    ]
+                },
+                {
+                    "day": 110,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 301000,
+                            "seats": 12
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 241000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 406000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9521",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "TPE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:30"],
+                            "arrives": [0, "13:00"],
+                            "price_sen": 79000
+                        },
+                        {
+                            "number": "MH 9522",
+                            "airline": "MH",
+                            "from": "TPE",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [4, "14:30"],
+                            "arrives": [4, "19:15"],
+                            "price_sen": 79000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 21,
+                    "place": "Taipei 101",
+                    "description": "Ride up to the observatory for a view across the whole city and the mountains around it.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 22,
+                    "place": "Shilin Night Market",
+                    "description": "Try small dishes from one stall after another, from pepper buns to bubble tea.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 23,
+                    "place": "Elephant Mountain",
+                    "description": "Take a short but steep hike to one of the best spots for photos of the skyline.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 24,
+                    "place": "Jiufen",
+                    "description": "Wander the lantern-lit lanes of this hillside town and stop for tea with a sea view.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 25,
+                    "place": "Beitou Hot Springs",
+                    "description": "Relax in warm mineral water in a green valley just a short train ride from the city centre.",
+                    "order": 5,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/taipei.jpg",
+            "itinerary_path": "itineraries/taipei-city-and-hot-springs.pdf"
+        },
+        {
+            "id": 6,
+            "tour_code": "DEMO_VENICE_GONDOLA",
+            "name": "Venice Canals by Gondola",
+            "slug": "venice-canals-by-gondola",
+            "category": "Europe",
+            "days": 6,
+            "nights": 5,
+            "is_active": true,
+            "created_at": "2026-11-09 09:10:00",
+            "deleted_at": null,
+            "countries": ["Italy"],
+            "packages": [
+                {
+                    "day": 25,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 698000,
+                            "seats": 11
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 558000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 942000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9610",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9611",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9612",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:25"],
+                            "arrives": [5, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9613",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "23:10"],
+                            "arrives": [6, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                },
+                {
+                    "day": 65,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 740000,
+                            "seats": 12
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 592000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 999000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9614",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9615",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9616",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:25"],
+                            "arrives": [5, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9617",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "23:10"],
+                            "arrives": [6, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                },
+                {
+                    "day": 128,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 782000,
+                            "seats": 10
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 626000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1056000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9618",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9619",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9620",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "13:25"],
+                            "arrives": [5, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9621",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [5, "23:10"],
+                            "arrives": [6, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 26,
+                    "place": "Grand Canal",
+                    "description": "Glide past old palaces on a gondola ride along the city's main waterway.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 27,
+                    "place": "St Mark's Square",
+                    "description": "Stand in the great square with the basilica on one side and the bell tower above you.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 28,
+                    "place": "Rialto Bridge",
+                    "description": "Cross the old stone bridge and browse the fish and vegetable stalls of the market next to it.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 29,
+                    "place": "Doge's Palace",
+                    "description": "See the grand rooms where Venice was once ruled, then walk over the Bridge of Sighs.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 30,
+                    "place": "Cannaregio",
+                    "description": "Spend a quiet afternoon in a neighbourhood where locals still hang laundry over the side canals.",
+                    "order": 5,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/venice-gondola.jpg",
+            "itinerary_path": "itineraries/venice-canals-by-gondola.pdf"
+        },
+        {
+            "id": 7,
+            "tour_code": "DEMO_VENICE_NIGHT",
+            "name": "Venice After Dark",
+            "slug": "venice-after-dark",
+            "category": "Europe",
+            "days": 7,
+            "nights": 6,
+            "is_active": true,
+            "created_at": "2026-11-10 16:40:00",
+            "deleted_at": null,
+            "countries": ["Italy"],
+            "packages": [
+                {
+                    "day": 59,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 748000,
+                            "seats": 12
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 598000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1010000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9610",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9611",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9612",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [6, "13:25"],
+                            "arrives": [6, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9613",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [6, "23:10"],
+                            "arrives": [7, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                },
+                {
+                    "day": 118,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 793000,
+                            "seats": 10
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 634000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1071000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9614",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9615",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9616",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [6, "13:25"],
+                            "arrives": [6, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9617",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [6, "23:10"],
+                            "arrives": [7, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 31,
+                    "place": "Fondamenta della Misericordia",
+                    "description": "Join the evening crowd along this canal-side walk lined with small bars and snack counters.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 32,
+                    "place": "Accademia Bridge",
+                    "description": "Watch the lights come on along the Grand Canal from the top of this wooden bridge.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 33,
+                    "place": "Dorsoduro",
+                    "description": "Explore a lively student district with art museums by day and busy squares at night.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 34,
+                    "place": "Murano",
+                    "description": "Take the water bus to the glassmaking island and watch a piece shaped from molten glass.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 35,
+                    "place": "Burano",
+                    "description": "Walk past brightly painted houses on this small island known for its lace.",
+                    "order": 5,
+                    "deleted_at": null
+                },
+                {
+                    "id": 36,
+                    "place": "St Mark's Square",
+                    "description": "See the square almost empty late at night, when the music from the old cafes fills the air.",
+                    "order": 6,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/venice-night.jpg",
+            "itinerary_path": "itineraries/venice-after-dark.pdf"
+        },
+        {
+            "id": 8,
+            "tour_code": "DEMO_VENICE_SUNSET",
+            "name": "Venice and the Lagoon at Sunset",
+            "slug": "venice-and-the-lagoon-at-sunset",
+            "category": "Europe",
+            "days": 8,
+            "nights": 7,
+            "is_active": true,
+            "created_at": "2026-11-12 13:05:00",
+            "deleted_at": null,
+            "countries": ["Italy"],
+            "packages": [
+                {
+                    "day": 66,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 818000,
+                            "seats": 10
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 654000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1104000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9610",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9611",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9612",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "13:25"],
+                            "arrives": [7, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9613",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "23:10"],
+                            "arrives": [8, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                },
+                {
+                    "day": 106,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 867000,
+                            "seats": 14
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 694000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1170000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9614",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9615",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9616",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "13:25"],
+                            "arrives": [7, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9617",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "23:10"],
+                            "arrives": [8, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                },
+                {
+                    "day": 150,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 916000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 733000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1237000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "QR 9618",
+                            "airline": "QR",
+                            "from": "KUL",
+                            "to": "DOH",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "01:20"],
+                            "arrives": [0, "03:35"],
+                            "price_sen": 210000
+                        },
+                        {
+                            "number": "QR 9619",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "VCE",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "08:05"],
+                            "arrives": [0, "12:15"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9620",
+                            "airline": "QR",
+                            "from": "VCE",
+                            "to": "DOH",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "13:25"],
+                            "arrives": [7, "21:40"],
+                            "price_sen": 120000
+                        },
+                        {
+                            "number": "QR 9621",
+                            "airline": "QR",
+                            "from": "DOH",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [7, "23:10"],
+                            "arrives": [8, "11:15"],
+                            "price_sen": 210000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 37,
+                    "place": "San Giorgio Maggiore",
+                    "description": "Go up the church bell tower across the water for a calm view back over the city.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 38,
+                    "place": "Zattere",
+                    "description": "Walk the long sunny promenade and stop for gelato as the sun goes down over the Giudecca Canal.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 39,
+                    "place": "Torcello",
+                    "description": "Visit a nearly empty island that was settled long before Venice itself.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 40,
+                    "place": "Lido di Venezia",
+                    "description": "Spend a day by the sea on the long sandy island that shelters the lagoon.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 41,
+                    "place": "Santa Maria della Salute",
+                    "description": "See the white domed church that guards the mouth of the Grand Canal glowing in the evening light.",
+                    "order": 5,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/venice-sunset.jpg",
+            "itinerary_path": "itineraries/venice-and-the-lagoon-at-sunset.pdf"
+        },
+        {
+            "id": 9,
+            "tour_code": "DEMO_AMSTERDAM",
+            "name": "Amsterdam Canals and Countryside",
+            "slug": "amsterdam-canals-and-countryside",
+            "category": "Europe",
+            "days": 9,
+            "nights": 8,
+            "is_active": true,
+            "created_at": "2026-11-16 10:00:00",
+            "deleted_at": null,
+            "countries": ["Netherlands"],
+            "packages": [
+                {
+                    "day": 31,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 748000,
+                            "seats": 14
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 598000,
+                            "seats": 4
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1010000,
+                            "seats": 3
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "KL 9810",
+                            "airline": "KL",
+                            "from": "KUL",
+                            "to": "AMS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:20"],
+                            "arrives": [1, "05:25"],
+                            "price_sen": 290000
+                        },
+                        {
+                            "number": "KL 9811",
+                            "airline": "KL",
+                            "from": "AMS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [8, "20:40"],
+                            "arrives": [9, "15:15"],
+                            "price_sen": 290000
+                        }
+                    ]
+                },
+                {
+                    "day": 79,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 793000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 634000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1071000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9820",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "AMS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:20"],
+                            "arrives": [1, "05:25"],
+                            "price_sen": 290000
+                        },
+                        {
+                            "number": "MH 9821",
+                            "airline": "MH",
+                            "from": "AMS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [8, "20:40"],
+                            "arrives": [9, "15:15"],
+                            "price_sen": 290000
+                        }
+                    ]
+                },
+                {
+                    "day": 142,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 838000,
+                            "seats": 16
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 670000,
+                            "seats": 5
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1131000,
+                            "seats": 4
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "KL 9830",
+                            "airline": "KL",
+                            "from": "KUL",
+                            "to": "AMS",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:20"],
+                            "arrives": [1, "05:25"],
+                            "price_sen": 290000
+                        },
+                        {
+                            "number": "KL 9831",
+                            "airline": "KL",
+                            "from": "AMS",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [8, "20:40"],
+                            "arrives": [9, "15:15"],
+                            "price_sen": 290000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 42,
+                    "place": "Canal Ring",
+                    "description": "Take a boat along the ring of old canals and see the tall, narrow merchant houses from the water.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 43,
+                    "place": "Rijksmuseum",
+                    "description": "Spend a morning with Dutch paintings and ship models in the national museum.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 44,
+                    "place": "Jordaan",
+                    "description": "Wander a cosy district of small bridges, courtyards and Saturday markets.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 45,
+                    "place": "Zaanse Schans",
+                    "description": "See working windmills and old wooden houses in a village just outside the city.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 46,
+                    "place": "Vondelpark",
+                    "description": "Rent a bike and ride through the city's best-loved park like a local.",
+                    "order": 5,
+                    "deleted_at": null
+                },
+                {
+                    "id": 47,
+                    "place": "Keukenhof",
+                    "description": "In spring, walk among millions of tulips; in other seasons, enjoy the flower fields of the region instead.",
+                    "order": 6,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/amsterdam.jpg",
+            "itinerary_path": "itineraries/amsterdam-canals-and-countryside.pdf"
+        },
+        {
+            "id": 10,
+            "tour_code": "DEMO_PARIS",
+            "name": "Paris Classics",
+            "slug": "paris-classics",
+            "category": "Europe",
+            "days": 10,
+            "nights": 9,
+            "is_active": true,
+            "created_at": "2026-11-18 15:30:00",
+            "deleted_at": null,
+            "countries": ["France"],
+            "packages": [
+                {
+                    "day": 38,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 788000,
+                            "seats": 8
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 630000,
+                            "seats": 2
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1064000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9710",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "CDG",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:55"],
+                            "arrives": [1, "06:30"],
+                            "price_sen": 310000
+                        },
+                        {
+                            "number": "MH 9711",
+                            "airline": "MH",
+                            "from": "CDG",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [9, "22:00"],
+                            "arrives": [10, "17:30"],
+                            "price_sen": 310000
+                        }
+                    ]
+                },
+                {
+                    "day": 88,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 835000,
+                            "seats": 16
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 668000,
+                            "seats": 5
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1127000,
+                            "seats": 4
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "AF 9720",
+                            "airline": "AF",
+                            "from": "KUL",
+                            "to": "CDG",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:55"],
+                            "arrives": [1, "06:30"],
+                            "price_sen": 310000
+                        },
+                        {
+                            "number": "AF 9721",
+                            "airline": "AF",
+                            "from": "CDG",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [9, "22:00"],
+                            "arrives": [10, "17:30"],
+                            "price_sen": 310000
+                        }
+                    ]
+                },
+                {
+                    "day": 147,
+                    "prices": [
+                        {
+                            "name": "Adult twin share",
+                            "price_sen": 883000,
+                            "seats": 9
+                        },
+                        {
+                            "name": "Child with bed",
+                            "price_sen": 706000,
+                            "seats": 3
+                        },
+                        {
+                            "name": "Adult single room",
+                            "price_sen": 1192000,
+                            "seats": 2
+                        }
+                    ],
+                    "flights": [
+                        {
+                            "number": "MH 9730",
+                            "airline": "MH",
+                            "from": "KUL",
+                            "to": "CDG",
+                            "type": "outbound",
+                            "class": "economy",
+                            "departs": [0, "23:55"],
+                            "arrives": [1, "06:30"],
+                            "price_sen": 310000
+                        },
+                        {
+                            "number": "MH 9731",
+                            "airline": "MH",
+                            "from": "CDG",
+                            "to": "KUL",
+                            "type": "return",
+                            "class": "economy",
+                            "departs": [9, "22:00"],
+                            "arrives": [10, "17:30"],
+                            "price_sen": 310000
+                        }
+                    ]
+                }
+            ],
+            "highlights": [
+                {
+                    "id": 48,
+                    "place": "Eiffel Tower",
+                    "description": "Go up the iron tower for a view of the whole city, then picnic on the lawns below.",
+                    "order": 1,
+                    "deleted_at": null
+                },
+                {
+                    "id": 49,
+                    "place": "Louvre Museum",
+                    "description": "Spend a few hours in one of the largest art museums in the world, with a plan so you don't get lost.",
+                    "order": 2,
+                    "deleted_at": null
+                },
+                {
+                    "id": 50,
+                    "place": "Montmartre",
+                    "description": "Climb the hill to the white basilica and watch painters at work in the little square nearby.",
+                    "order": 3,
+                    "deleted_at": null
+                },
+                {
+                    "id": 51,
+                    "place": "Seine River",
+                    "description": "Take an evening boat ride under the bridges as the city lights come on.",
+                    "order": 4,
+                    "deleted_at": null
+                },
+                {
+                    "id": 52,
+                    "place": "Palace of Versailles",
+                    "description": "Take a day trip to the royal palace, its hall of mirrors and its huge formal gardens.",
+                    "order": 5,
+                    "deleted_at": null
+                },
+                {
+                    "id": 53,
+                    "place": "Le Marais",
+                    "description": "Explore old mansions, small museums and busy bakeries in one of the city's oldest districts.",
+                    "order": 6,
+                    "deleted_at": null
+                }
+            ],
+            "thumbnail_path": "photos/paris.jpg",
+            "itinerary_path": "itineraries/paris-classics.pdf"
+        }
+    ],
+    "feedback": [
+        {
+            "id": 1,
+            "name": "Mei Lin Tan",
+            "content": "The Bali trip was so well paced. We never felt rushed, and the rice terraces were even prettier than the photos.",
+            "is_listed": true,
+            "created_at": "2026-11-08 10:12:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 2,
+            "name": "Arjun Pillai",
+            "content": "Ha Long Bay was the highlight of our year. Clear instructions before we left, and quick answers on WhatsApp whenever we had a question.",
+            "is_listed": true,
+            "created_at": "2026-11-14 19:40:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 3,
+            "name": "Sarah Okafor",
+            "content": "Venice at night felt like a film set. Thank you for the tips on where to eat away from the crowds!",
+            "is_listed": true,
+            "created_at": "2026-11-21 08:05:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 4,
+            "name": null,
+            "content": "Simple booking, friendly team and a great itinerary for Taipei. We will be back for another trip.",
+            "is_listed": true,
+            "created_at": "2026-11-27 15:30:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 5,
+            "name": "Daniel Weber",
+            "content": "Our family loved the bike day in Amsterdam. The kids still talk about the windmills.",
+            "is_listed": true,
+            "created_at": "2026-12-03 12:18:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 6,
+            "name": "Hannah Lim",
+            "content": "Paris was lovely, but I would have liked one more free afternoon. Could you add that as an option?",
+            "is_listed": false,
+            "created_at": "2026-12-10 21:02:00",
+            "deleted_at": null,
+            "images": []
+        },
+        {
+            "id": 7,
+            "name": "Ravi Shankar",
+            "content": "Just back from the Bali culture tour. Village visits were wonderful and our hosts were so welcoming.",
+            "is_listed": false,
+            "created_at": "2026-12-17 09:47:00",
+            "deleted_at": null,
+            "images": []
+        }
+    ],
+    "settings": {
+        "site_name": "Smart TT",
+        "company_phone": "+60 3-5550 0100",
+        "company_email": "hello@example.com",
+        "company_address": "1 Example Street, Example City",
+        "default_language": "en",
+        "multi_language_enable": true,
+        "facebook_enable": true,
+        "facebook_link": "https://example.com/smart-tt/facebook",
+        "instagram_enable": true,
+        "instagram_link": "https://example.com/smart-tt/instagram",
+        "whatsapp_enable": true,
+        "whatsapp_link": "https://example.com/smart-tt/whatsapp",
+        "twitter_enable": true,
+        "twitter_link": "https://example.com/smart-tt/twitter",
+        "tour_categories": ["Asia", "Southeast Asia", "Europe"],
+        "default_tour_days": 3,
+        "default_tour_nights": 2,
+        "default_tour_active": true
+    },
+    "users": [
+        {
+            "name": "Alex Demo",
+            "email": "super-admin@example.com",
+            "role": "super_admin"
+        },
+        {
+            "name": "Morgan Demo",
+            "email": "manager@example.com",
+            "role": "manager"
+        },
+        {
+            "name": "Sam Demo",
+            "email": "staff@example.com",
+            "role": "staff"
+        },
+        {
+            "name": "Jamie Demo",
+            "email": "customer@example.com",
+            "role": "customer"
+        }
+    ],
+    "bookings": [
+        {
+            "tour": "bali-temples-and-rice-terraces",
+            "departure": 0,
+            "customer": "customer@example.com",
+            "made_by": "customer@example.com",
+            "contact_name": "Nurul Aina binti Ahmad",
+            "contact_phone": "+60 3-0000 0101",
+            "notes": "Prefers a room on a low floor.",
+            "made_days_ago": 20,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Nurul Aina binti Ahmad",
+                    "price": 0
+                },
+                {
+                    "name": "Ahmad Faizal bin Hassan",
+                    "price": 0
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "card",
+                    "days_ago": 18,
+                    "card_last_four": "4242"
+                }
+            ]
+        },
+        {
+            "tour": "bali-temples-and-rice-terraces",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "陈美玲",
+            "contact_phone": "+60 3-0000 0102",
+            "notes": null,
+            "made_days_ago": 27,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "陈美玲",
+                    "price": 0
+                },
+                {
+                    "name": "陈志强",
+                    "price": 0
+                },
+                {
+                    "name": "陈思颖",
+                    "price": 1
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "full",
+                    "method": "cash",
+                    "days_ago": 24
+                }
+            ]
+        },
+        {
+            "tour": "bali-temples-and-rice-terraces",
+            "departure": 0,
+            "customer": null,
+            "made_by": "manager@example.com",
+            "contact_name": "Kumar a/l Rajan",
+            "contact_phone": "+60 3-0000 0103",
+            "notes": "Two single rooms, next to each other.",
+            "made_days_ago": 6,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Kumar a/l Rajan",
+                    "price": 2
+                },
+                {
+                    "name": "Selvi a/p Muniandy",
+                    "price": 2
+                }
+            ],
+            "payments": []
+        },
+        {
+            "tour": "bali-temples-and-rice-terraces",
+            "departure": 1,
+            "customer": "customer@example.com",
+            "made_by": "customer@example.com",
+            "contact_name": "Priya a/p Subramaniam",
+            "contact_phone": "+60 3-0000 0104",
+            "notes": null,
+            "made_days_ago": 14,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Priya a/p Subramaniam",
+                    "price": 0
+                },
+                {
+                    "name": "Arun a/l Ravindran",
+                    "price": 0
+                },
+                {
+                    "name": "Divya a/p Arun",
+                    "price": 1
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "full",
+                    "method": "cash",
+                    "days_ago": 12
+                }
+            ]
+        },
+        {
+            "tour": "ha-long-bay-and-hanoi",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "Lim Wei Jie",
+            "contact_phone": "+60 3-0000 0105",
+            "notes": null,
+            "made_days_ago": 9,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Lim Wei Jie",
+                    "price": 0
+                },
+                {
+                    "name": "Tan Siew Mei",
+                    "price": 0
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "cash",
+                    "days_ago": 8
+                }
+            ]
+        },
+        {
+            "tour": "ha-long-bay-and-hanoi",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "Siti Hajar binti Yusof",
+            "contact_phone": "+60 3-0000 0106",
+            "notes": "Travelling with two teenagers.",
+            "made_days_ago": 3,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Siti Hajar binti Yusof",
+                    "price": 0
+                },
+                {
+                    "name": "Mohd Idris bin Salleh",
+                    "price": 0
+                },
+                {
+                    "name": "Aisyah binti Idris",
+                    "price": 0
+                },
+                {
+                    "name": "Harith bin Idris",
+                    "price": 0
+                }
+            ],
+            "payments": []
+        },
+        {
+            "tour": "ha-long-bay-and-hanoi",
+            "departure": 1,
+            "customer": "customer@example.com",
+            "made_by": "customer@example.com",
+            "contact_name": "黄秀兰",
+            "contact_phone": "+60 3-0000 0107",
+            "notes": null,
+            "made_days_ago": 5,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "黄秀兰",
+                    "price": 0
+                },
+                {
+                    "name": "Ong Boon Kiat",
+                    "price": 0
+                }
+            ],
+            "payments": []
+        },
+        {
+            "tour": "taipei-city-and-hot-springs",
+            "departure": 0,
+            "customer": null,
+            "made_by": "manager@example.com",
+            "contact_name": "王建国",
+            "contact_phone": "+60 3-0000 0108",
+            "notes": null,
+            "made_days_ago": 33,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "王建国",
+                    "price": 0
+                },
+                {
+                    "name": "王丽华",
+                    "price": 0
+                },
+                {
+                    "name": "王小明",
+                    "price": 0
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "cash",
+                    "days_ago": 30
+                },
+                {
+                    "kind": "balance",
+                    "method": "card",
+                    "days_ago": 11,
+                    "card_last_four": "1881"
+                }
+            ]
+        },
+        {
+            "tour": "taipei-city-and-hot-springs",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "Muthu a/l Krishnan",
+            "contact_phone": "+60 3-0000 0109",
+            "notes": null,
+            "made_days_ago": 8,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Muthu a/l Krishnan",
+                    "price": 0
+                },
+                {
+                    "name": "Kamala a/p Muthu",
+                    "price": 0
+                },
+                {
+                    "name": "Dinesh a/l Muthu",
+                    "price": 1
+                },
+                {
+                    "name": "Meena a/p Muthu",
+                    "price": 1
+                },
+                {
+                    "name": "Ravi a/l Muthu",
+                    "price": 1
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "card",
+                    "days_ago": 7,
+                    "card_last_four": "4242"
+                }
+            ]
+        },
+        {
+            "tour": "venice-canals-by-gondola",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "Nur Syafiqah binti Razak",
+            "contact_phone": "+60 3-0000 0110",
+            "notes": null,
+            "made_days_ago": 2,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Nur Syafiqah binti Razak",
+                    "price": 0
+                },
+                {
+                    "name": "Zulkifli bin Razak",
+                    "price": 0
+                }
+            ],
+            "payments": []
+        },
+        {
+            "tour": "venice-canals-by-gondola",
+            "departure": 0,
+            "customer": null,
+            "made_by": "manager@example.com",
+            "contact_name": "Gan Hui Min",
+            "contact_phone": "+60 3-0000 0111",
+            "notes": "Travelling alone, a quiet room please.",
+            "made_days_ago": 5,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Gan Hui Min",
+                    "price": 2
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "cash",
+                    "days_ago": 4
+                }
+            ]
+        },
+        {
+            "tour": "amsterdam-canals-and-countryside",
+            "departure": 0,
+            "customer": "customer@example.com",
+            "made_by": "customer@example.com",
+            "contact_name": "Lakshmi a/p Govindasamy",
+            "contact_phone": "+60 3-0000 0112",
+            "notes": null,
+            "made_days_ago": 3,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "Lakshmi a/p Govindasamy",
+                    "price": 0
+                },
+                {
+                    "name": "Siva a/l Ganesan",
+                    "price": 0
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "deposit",
+                    "method": "card",
+                    "days_ago": 2,
+                    "card_last_four": "4242"
+                }
+            ]
+        },
+        {
+            "tour": "paris-classics",
+            "departure": 0,
+            "customer": null,
+            "made_by": "super-admin@example.com",
+            "contact_name": "李国豪",
+            "contact_phone": "+60 3-0000 0113",
+            "notes": null,
+            "made_days_ago": 19,
+            "deleted_days_ago": null,
+            "guests": [
+                {
+                    "name": "李国豪",
+                    "price": 0
+                },
+                {
+                    "name": "林雅婷",
+                    "price": 0
+                }
+            ],
+            "payments": [
+                {
+                    "kind": "full",
+                    "method": "card",
+                    "days_ago": 16,
+                    "card_last_four": "1881"
+                }
+            ]
+        },
+        {
+            "tour": "paris-classics",
+            "departure": 0,
+            "customer": null,
+            "made_by": "staff@example.com",
+            "contact_name": "Mohd Amir bin Salleh",
+            "contact_phone": "+60 3-0000 0114",
+            "notes": "Cancelled by phone.",
+            "made_days_ago": 10,
+            "deleted_days_ago": 2,
+            "guests": [
+                {
+                    "name": "Mohd Amir bin Salleh",
+                    "price": 0
+                }
+            ],
+            "payments": []
+        }
+    ]
+}

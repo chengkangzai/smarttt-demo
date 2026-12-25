@@ -1,0 +1,88 @@
+{% extends "layout" %}
+
+{% block content %}
+    <div class="band">
+        <div class="wrap tour">
+            <div class="tour-main">
+                <h1 class="display display-mid">{{ tour.name }}</h1>
+                <dl class="facts">
+                    <div><dt>{{ __("Country") }}</dt><dd>{{ tour.countries|join(", ") }}</dd></div>
+                    <div><dt>{{ __("Length") }}</dt><dd>{{ trans_choice(tour.days, ":count day", ":count days") }}</dd></div>
+                    <div><dt>{{ __("Stay") }}</dt><dd>{{ trans_choice(tour.nights, ":count night", ":count nights") }}</dd></div>
+                    <div><dt>{{ __("Tour code") }}</dt><dd>{{ tour.tour_code }}</dd></div>
+                </dl>
+                <p class="actions">
+                    <a href="#enquiry" data-modal-open="enquiry" aria-haspopup="dialog" aria-expanded="false" class="btn">{{ __("Ask about this tour") }}</a>
+                    {% if itinerary_url %}<a href="{{ itinerary_url }}" target="_blank" rel="noopener" class="btn btn-line">{{ __("Download the itinerary (PDF)") }}</a>{% endif %}
+                </p>
+            </div>
+            {% if thumbnail_url %}
+                <div class="photo"><img src="{{ thumbnail_url }}" alt="{{ __("Photo of :name", name=tour.name) }}" width="1024" height="683"></div>
+            {% else %}
+                <div class="photo photo-empty"></div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="wrap departures">
+        <h2 class="title">{{ __("Departures") }}</h2>
+        {% if departures %}
+            <ul class="departure-list">
+                {% for departure in departures %}
+                    <li class="departure" data-package="{{ departure.package_id }}">
+                        <div class="departure-main">
+                            <h3 class="departure-dates">{{ departure.out }} – {{ departure.back }}</h3>
+                            {% if departure.book_url %}
+                                <p class="departure-book"><a class="btn btn-yellow" href="{{ departure.book_url }}">{{ __("Book") }}</a></p>
+                            {% endif %}
+                        </div>
+                        <dl class="fares">
+                            {% for price in departure.prices %}
+                                {% if price.sold_out %}
+                                    <div class="fare-sold-out"><dt>{{ price.name }}</dt><dd>{{ __("Sold out") }}</dd></div>
+                                {% else %}
+                                    <div><dt>{{ price.name }}</dt><dd>{{ price.amount }}</dd></div>
+                                {% endif %}
+                            {% endfor %}
+                        </dl>
+                        {% if departure.flights %}
+                            <ul class="flights">
+                                {% for flight in departure.flights %}<li>{{ flight }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-departures">{{ __("No departures are open for this tour right now. Use Ask about this tour and we will tell you when the next one is planned.") }}</p>
+        {% endif %}
+    </div>
+    {% if highlights %}
+        <div class="wrap route">
+            <h2 class="title">{{ __("Highlights") }}</h2>
+            <ol class="highlights">
+                {% for highlight in highlights %}
+                    <li>
+                        <h3>{{ highlight.place }}</h3>
+                        <p>{{ highlight.description }}</p>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block dialogs %}
+    <div id="enquiry" data-modal class="dialog" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+        <div data-modal-backdrop class="dialog-back"></div>
+        <div class="dialog-box">
+            <h2 id="enquiry-title">{{ __("Thank you for your interest in our tours!") }}</h2>
+            <p>{{ __("Send us a message on any of these and we will reply as soon as we can.") }}</p>
+            <ul class="dialog-links">
+                {% for network, name in [("facebook", "Facebook"), ("instagram", "Instagram"), ("whatsapp", "WhatsApp"), ("twitter", "Twitter")] %}
+                    {% if setting[network ~ "_enable"] %}<li><a class="btn" href="{{ setting[network ~ "_link"] }}">{{ name }}</a></li>{% endif %}
+                {% endfor %}
+            </ul>
+            <a href="#" data-modal-close class="btn btn-line">{{ __("Close") }}</a>
+        </div>
+    </div>
+{% endblock %}

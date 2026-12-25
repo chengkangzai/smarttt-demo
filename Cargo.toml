@@ -1,0 +1,40 @@
+[package]
+name = "smarttt-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+
+[dependencies]
+halogen = "=0.6.0"
+halogen-react = "=0.6.0"
+lettre = { version = "=0.11.26", default-features = false, features = [
+    "builder",
+    "smtp-transport",
+    "tokio1",
+    "tokio1-rustls",
+    "aws-lc-rs",
+    "webpki-roots",
+] }
+krilla = { version = "=0.8.2", default-features = false, features = ["simple-text"] }
+laravel-rust = { version = "=0.5.0", features = ["database-mysql"] }
+mimalloc = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "time"] }
+tracing = "0.1"
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dev-dependencies]
+halogen = { version = "=0.6.0", features = ["contract-checks"] }
