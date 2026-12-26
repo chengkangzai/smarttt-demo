@@ -109,6 +109,27 @@ jobs:
             PR: ${{ github.event.pull_request.number }}
             COMMIT: ${{ github.event.pull_request.head.sha }}
         steps:
+            # An update may only move package versions, from the usual registries.
+            - name: Refuse anything but a plain package update
+              run: |
+                  files="$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[].filename')"
+                  [[ -n "$files" ]]
+                  if grep -vxE 'Cargo\.(toml|lock)|package(-lock)?\.json' <<< "$files"; then
+                      echo "::error::The update changes files other than the package lists."
+                      exit 1
+                  fi
+                  for file in Cargo.lock package-lock.json; do
+                      gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$file?ref=$COMMIT" > "$file"
+                  done
+                  if grep -E '^source = ' Cargo.lock | grep -vxF 'source = "registry+https://github.com/rust-lang/crates.io-index"'; then
+                      echo "::error::A Rust package comes from somewhere other than crates.io."
+                      exit 1
+                  fi
+                  if grep -E '"resolved": ' package-lock.json | grep -vE '"resolved": "https://registry\.npmjs\.org/'; then
+                      echo "::error::An npm package comes from somewhere other than the npm registry."
+                      exit 1
+                  fi
+
             - name: Merge the commit that was tested
               run: gh pr merge "$PR" --merge --match-head-commit "$COMMIT"
 
