@@ -4,6 +4,8 @@ on:
     push:
         branches: [main]
     pull_request:
+    # Started by the merge job below: a merge made by a workflow does not start one by itself.
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -73,7 +75,9 @@ jobs:
                   cache-on-failure: true
                   save-if: ${{ github.ref == 'refs/heads/main' }}
 
+            # A newer Clippy can object to code nobody touched. That must not hold back a security fix.
             - name: Lint Rust
+              continue-on-error: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]' }}
               run: bin/check lint
 
             - name: Test
@@ -82,3 +86,53 @@ jobs:
             - name: Show the disk space left
               if: always()
               run: df -h / && du -sh target
+
+    # Dependabot opens Rust and npm pull requests only for security fixes (see dependabot.yml).
+    merge:
+        name: Merge the security fix
+        needs: [checks]
+        if: >-
+            github.event_name == 'pull_request'
+            && github.actor == 'dependabot[bot]'
+            && github.event.pull_request.user.login == 'dependabot[bot]'
+            && github.event.pull_request.head.repo.full_name == github.repository
+            && github.event.pull_request.base.ref == 'main'
+            && (startsWith(github.head_ref, 'dependabot/cargo/') || startsWith(github.head_ref, 'dependabot/npm_and_yarn/'))
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+            contents: write
+            pull-requests: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            GH_REPO: ${{ github.repository }}
+            PR: ${{ github.event.pull_request.number }}
+            COMMIT: ${{ github.event.pull_request.head.sha }}
+        steps:
+            - name: Merge the commit that was tested
+              run: gh pr merge "$PR" --merge --match-head-commit "$COMMIT"
+
+            - name: Start CI on main
+              run: gh workflow run ci.yml --ref main
+
+    report:
+        name: Report a stuck security fix
+        needs: [checks, merge]
+        if: >-
+            failure()
+            && (github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]')
+        runs-on: ubuntu-latest
+        permissions:
+            issues: write
+        env:
+            GH_TOKEN: ${{ github.token }}
+            GH_REPO: ${{ github.repository }}
+            TITLE: "An automatic update needs a person: ${{ github.event.pull_request.title || 'main' }}"
+            RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        steps:
+            - name: Open an issue
+              run: |
+                  if grep -Fxq -- "$TITLE" <<< "$(gh issue list --limit 200 --json title --jq '.[].title')"; then
+                      exit 0
+                  fi
+                  gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "Checks, merge or deploy failed: $RUN_URL"
