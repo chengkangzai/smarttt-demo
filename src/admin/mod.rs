@@ -50,6 +50,7 @@ async fn hide_agency_screens(request: Request, next: Next) -> laravel::Result<Re
 pub fn panel() -> Panel<User> {
     Panel::new(AdminPolicy::view_panel)
         .renderer::<halogen_react::React>()
+        .favicon("/favicon.ico")
         .password_reset()
         .middleware(share_tour_defaults)
         .middleware(hide_agency_screens)

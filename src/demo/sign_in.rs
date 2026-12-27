@@ -93,6 +93,7 @@ async fn log_sign_in(user: &User) -> laravel::Result<()> {
         panel: "/admin".to_owned(),
         resource: None,
         record_key: None,
+        record_title: None,
         event: "logged_in".to_owned(),
         batch: None,
         tenant: None,

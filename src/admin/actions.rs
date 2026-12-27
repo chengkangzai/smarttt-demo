@@ -1,8 +1,7 @@
 use halogen::events::ActionChange;
-use halogen::{Action, ActionDefinition, ActionResult, BulkAction, Icon, ResourceHooks, action};
+use halogen::{Action, ActionDefinition, ActionResult, BulkAction, Icon, action};
 use laravel::auth::Access;
 
-use crate::admin::resources::FeedbackResource;
 use crate::models::{Action as Permission, Area, Feedback, User};
 
 /// Lists or unlists one piece of feedback, and reports the change, which the action's own run doesn't see.
@@ -16,7 +15,9 @@ async fn list(feedback: &mut Feedback, listed: bool) -> laravel::Result<()> {
 #[derive(Action)]
 pub struct Approve;
 
-impl<R: ResourceHooks<Model = Feedback, User = User>> Action<R> for Approve {
+impl Action for Approve {
+    type Model = Feedback;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Feedback, ()>) -> ActionDefinition<Feedback, ()> {
@@ -43,7 +44,9 @@ impl<R: ResourceHooks<Model = Feedback, User = User>> Action<R> for Approve {
 #[derive(Action)]
 pub struct Unapprove;
 
-impl<R: ResourceHooks<Model = Feedback, User = User>> Action<R> for Unapprove {
+impl Action for Unapprove {
+    type Model = Feedback;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Feedback, ()>) -> ActionDefinition<Feedback, ()> {
@@ -70,7 +73,9 @@ impl<R: ResourceHooks<Model = Feedback, User = User>> Action<R> for Unapprove {
 #[derive(Action)]
 pub struct ApproveSelected;
 
-impl BulkAction<FeedbackResource> for ApproveSelected {
+impl BulkAction for ApproveSelected {
+    type Model = Feedback;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Feedback>) -> ActionDefinition<Feedback> {
@@ -99,7 +104,9 @@ impl BulkAction<FeedbackResource> for ApproveSelected {
 #[derive(Action)]
 pub struct UnapproveSelected;
 
-impl BulkAction<FeedbackResource> for UnapproveSelected {
+impl BulkAction for UnapproveSelected {
+    type Model = Feedback;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Feedback>) -> ActionDefinition<Feedback> {
