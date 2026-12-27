@@ -42,7 +42,7 @@ fn guest(price: &PackagePrice) -> Value {
     json!({"name": "Lim Wei Jie", "package_price_id": price.id})
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn staff_make_a_booking_and_the_guests_take_the_price_from_the_database(app: Application) -> laravel::Result<()> {
     let staff = staff().await?;
     let (package, price) = departure().await?;
@@ -66,7 +66,7 @@ async fn staff_make_a_booking_and_the_guests_take_the_price_from_the_database(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn amounts_the_browser_adds_are_ignored(app: Application) -> laravel::Result<()> {
     let customer = customer().await?;
     let (package, price) = departure().await?;
@@ -94,7 +94,7 @@ async fn amounts_the_browser_adds_are_ignored(app: Application) -> laravel::Resu
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_cannot_book_for_another_user_or_as_another_maker(app: Application) -> laravel::Result<()> {
     let (me, someone) = (customer().await?, customer().await?);
     let (package, price) = departure().await?;
@@ -114,7 +114,7 @@ async fn a_customer_cannot_book_for_another_user_or_as_another_maker(app: Applic
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn staff_may_pick_a_customer_and_not_a_made_by(app: Application) -> laravel::Result<()> {
     let (staff, other_staff, picked) = (staff().await?, staff().await?, customer().await?);
     let (package, price) = departure().await?;
@@ -134,7 +134,7 @@ async fn staff_may_pick_a_customer_and_not_a_made_by(app: Application) -> larave
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn what_cannot_be_booked_is_refused_with_a_message_and_nothing_is_written(
     app: Application,
 ) -> laravel::Result<()> {
@@ -202,7 +202,7 @@ async fn what_cannot_be_booked_is_refused_with_a_message_and_nothing_is_written(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_that_is_refused_says_why_beside_the_field(app: Application) -> laravel::Result<()> {
     let staff = staff().await?;
     let (package, price) = departure().await?;
@@ -228,7 +228,7 @@ async fn a_booking_that_is_refused_says_why_beside_the_field(app: Application) -
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_create_form_is_prefilled_from_a_link_and_a_customer_does_not_see_the_customer_field(
     app: Application,
 ) -> laravel::Result<()> {
@@ -276,7 +276,7 @@ async fn in_the_demo_the_form_says_to_use_made_up_names(app: Application) -> lar
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn only_the_contact_and_the_notes_are_edited_and_the_guests_stay_as_booked(
     app: Application,
 ) -> laravel::Result<()> {
@@ -344,7 +344,7 @@ async fn options(app: &Application, user: &User, field: &str) -> (u16, String) {
     (response.status().as_u16(), response.text())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_price_is_offered_by_its_name_first_with_the_seats_left(app: Application) -> laravel::Result<()> {
     let (package, _) = departure().await?;
     let tour = package.tour().first_or_fail().await?.name;
@@ -359,7 +359,7 @@ async fn a_price_is_offered_by_its_name_first_with_the_seats_left(app: Applicati
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn only_whoever_picks_the_customer_may_search_the_customers(app: Application) -> laravel::Result<()> {
     let (asking, other) = (customer().await?, customer().await?);
 

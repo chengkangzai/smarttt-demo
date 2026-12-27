@@ -33,8 +33,14 @@ pub struct SiteSettings {
     pub default_tour_days: u32,
     pub default_tour_nights: u32,
     pub default_tour_active: bool,
-    /// What a deposit costs for each guest, in sen.
-    pub deposit_per_guest_sen: u32,
+    /// What a deposit costs for each guest, in sen: asked for on the agency site alone, and `None` on Ashween's.
+    #[serde(default)]
+    pub deposit_per_guest_sen: Option<u32>,
+}
+
+/// Whether the site has the agency's features, which the settings that belong to them ask.
+fn agency_only(_user: &User) -> bool {
+    Features::agency()
 }
 
 /// A category that tours still use, even deleted ones, stays in the list.
@@ -82,8 +88,8 @@ impl halogen::Page for SettingsPage {
                     .prefix("RM")
                     .format_state_with(money::to_ringgit)
                     .dehydrate_state_with(money::to_sen)
-                    .required()
-                    .rule(Rule::custom(money::IsAPrice)),
+                    .rule(Rule::custom(money::IsAPrice))
+                    .visible_for(agency_only),
             )),
             Section::new("Language").columns(2).schema((
                 Select::new(SiteSettings::default_language)
@@ -160,12 +166,18 @@ impl halogen::Page for SettingsPage {
             default_tour_days: row.default_tour_days,
             default_tour_nights: row.default_tour_nights,
             default_tour_active: row.default_tour_active,
-            deposit_per_guest_sen: row.deposit_per_guest_sen,
+            deposit_per_guest_sen: Features::agency().then_some(row.deposit_per_guest_sen),
         }))
     }
 
     async fn submit(_user: &User, input: SiteSettings) -> laravel::Result<ActionResult> {
         let existing = Setting::query().order_by(Setting::id).first().await?;
+        // Only the agency site asks for it. Elsewhere the column keeps what it holds.
+        let deposit = |current: u32| match Features::agency() {
+            true => input.deposit_per_guest_sen.unwrap_or(current),
+            false => current,
+        };
+
         if Features::demo() {
             let current = Setting::current().await?;
             let link = |link: &Option<String>| link.clone().unwrap_or_default();
@@ -212,7 +224,7 @@ impl halogen::Page for SettingsPage {
                     default_tour_days: input.default_tour_days,
                     default_tour_nights: input.default_tour_nights,
                     default_tour_active: input.default_tour_active,
-                    deposit_per_guest_sen: input.deposit_per_guest_sen,
+                    deposit_per_guest_sen: deposit(row.deposit_per_guest_sen),
                 })
                 .await?;
             }
@@ -236,7 +248,7 @@ impl halogen::Page for SettingsPage {
                     default_tour_days: input.default_tour_days,
                     default_tour_nights: input.default_tour_nights,
                     default_tour_active: input.default_tour_active,
-                    deposit_per_guest_sen: input.deposit_per_guest_sen,
+                    deposit_per_guest_sen: deposit(20_000),
                 })
                 .await?;
             }

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="{{ locale }}">
+<html lang="{{ locale }}" data-look="smarttt">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {{ head() }}
-    {{ vite("resources/js/app.ts") }}
+    {{ vite("resources/js/smarttt.ts") }}
 </head>
 <body>
     <a class="skip" href="#main">{{ __("Skip to the content") }}</a>
     {% if demo_notice %}<p class="notice" role="note">{{ demo_notice }}</p>{% endif %}
-    {% include "header" %}
+    {% include "smarttt.header" %}
     <main id="main">
         {% block content %}{% endblock %}
     </main>
-    {% include "footer" %}
+    {% include "smarttt.footer" %}
     {% block dialogs %}{% endblock %}
 </body>
 </html>

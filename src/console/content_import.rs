@@ -1,15 +1,14 @@
-//! Reads the sample content of the demo, `database/demo/content.json`, and writes it to the database.
+use std::collections::{HashMap, HashSet};
+use std::path::{Path, PathBuf};
 
-use std::collections::HashMap;
-use std::path::Path;
-
+use laravel::console::{Console, command};
 use laravel::db::{self, values};
 use laravel::storage;
 use laravel::time::{Timestamp, ToSpan, civil};
 use serde::Deserialize;
 use serde_json::json;
 
-use crate::models::{Airline, Airport, Setting, Tour};
+use crate::models::{Airline, Airport, Feedback, Highlight, Setting, Tour};
 
 #[derive(Deserialize)]
 pub(crate) struct Export {
@@ -157,15 +156,61 @@ pub(crate) struct SettingsRow {
     default_tour_active: bool,
 }
 
-/// Reads `content.json` from `dir` and checks that every file it refers to exists in the same directory.
-pub(crate) async fn read_export(dir: &Path) -> laravel::Result<(Export, Vec<String>)> {
+#[derive(Default)]
+pub(crate) struct Counts {
+    imported: usize,
+    skipped: usize,
+    deleted: usize,
+}
+
+/// Import the content exported from the old site. Rows that already exist are left alone.
+#[command("content:import")]
+pub async fn content_import(
+    /// The directory holding content.json and its files directory.
+    #[arg(long, default_value = "database/content")]
+    path: PathBuf,
+    console: &mut Console,
+) -> laravel::Result<()> {
+    let (export, files) = read_export(&path, &path.join("files")).await?;
+    let uploaded = upload_files(&path.join("files"), &files).await?;
+
+    let (tours, highlights, feedback, setting_imported) = db::transaction(async |_| {
+        let tours = import_tours(&export.tours).await?;
+        let highlights = import_highlights(&export.tours).await?;
+        let feedback = import_feedback(&export.feedback).await?;
+        let setting = import_settings(&export.settings).await?;
+
+        Ok::<_, laravel::Error>((tours, highlights, feedback, setting))
+    })
+    .await?;
+
+    console.line(format!("Tours: {} imported, {} skipped", tours.imported, tours.skipped));
+    console.line(format!(
+        "Highlights: {} imported ({} deleted), {} skipped",
+        highlights.imported, highlights.deleted, highlights.skipped
+    ));
+    console.line(format!(
+        "Feedback: {} imported, {} skipped",
+        feedback.imported, feedback.skipped
+    ));
+    console.line(format!(
+        "Settings: {}",
+        if setting_imported { "imported" } else { "kept" }
+    ));
+    console.line(format!("Files: {uploaded} uploaded, {} kept", files.len() - uploaded));
+
+    Ok(())
+}
+
+/// Reads `content.json` from `dir` and checks that every file it refers to exists under `files`.
+pub(crate) async fn read_export(dir: &Path, files: &Path) -> laravel::Result<(Export, Vec<String>)> {
     let json = tokio::fs::read(dir.join("content.json"))
         .await
         .map_err(|error| laravel::Error::msg(format!("Cannot read {}: {error}", dir.join("content.json").display())))?;
     let export: Export = serde_json::from_slice(&json)?;
 
     let referenced = referenced_files(&export)?;
-    check_files_exist(dir, &referenced).await?;
+    check_files_exist(files, &referenced).await?;
 
     Ok((export, referenced))
 }
@@ -247,10 +292,16 @@ fn optional_timestamp(value: &Option<String>) -> laravel::Result<Option<Timestam
     value.as_deref().map(timestamp).transpose()
 }
 
-pub(crate) async fn import_tours(tours: &[TourRow]) -> laravel::Result<()> {
+pub(crate) async fn import_tours(tours: &[TourRow]) -> laravel::Result<Counts> {
+    let existing: HashSet<u64> = Tour::query().get().await?.into_iter().map(|tour| tour.id).collect();
+    let mut counts = Counts::default();
     let mut rows = Vec::new();
 
     for tour in tours {
+        if existing.contains(&tour.id) {
+            counts.skipped += 1;
+            continue;
+        }
         let created_at = timestamp(&tour.created_at)?;
         rows.push(values! {
             id: tour.id,
@@ -268,13 +319,15 @@ pub(crate) async fn import_tours(tours: &[TourRow]) -> laravel::Result<()> {
             updated_at: created_at,
             deleted_at: optional_timestamp(&tour.deleted_at)?,
         });
+        counts.imported += 1;
+        counts.deleted += usize::from(tour.deleted_at.is_some());
     }
 
     if !rows.is_empty() {
         db::table("tours").insert(rows).await?;
     }
 
-    Ok(())
+    Ok(counts)
 }
 
 /// Puts the sample departures of `tours` in, counting their days from `today`: the packages, their prices, and the
@@ -371,12 +424,23 @@ pub(crate) async fn import_packages(tours: &[TourRow], today: civil::Date) -> la
     Ok(())
 }
 
-pub(crate) async fn import_highlights(tours: &[TourRow]) -> laravel::Result<()> {
+pub(crate) async fn import_highlights(tours: &[TourRow]) -> laravel::Result<Counts> {
+    let existing: HashSet<u64> = Highlight::query()
+        .get()
+        .await?
+        .into_iter()
+        .map(|highlight| highlight.id)
+        .collect();
+    let mut counts = Counts::default();
     let mut rows = Vec::new();
 
     for tour in tours {
         let created_at = timestamp(&tour.created_at)?;
         for highlight in &tour.highlights {
+            if existing.contains(&highlight.id) {
+                counts.skipped += 1;
+                continue;
+            }
             rows.push(values! {
                 id: highlight.id,
                 tour_id: tour.id,
@@ -387,6 +451,8 @@ pub(crate) async fn import_highlights(tours: &[TourRow]) -> laravel::Result<()> 
                 updated_at: created_at,
                 deleted_at: optional_timestamp(&highlight.deleted_at)?,
             });
+            counts.imported += 1;
+            counts.deleted += usize::from(highlight.deleted_at.is_some());
         }
     }
 
@@ -394,13 +460,24 @@ pub(crate) async fn import_highlights(tours: &[TourRow]) -> laravel::Result<()> 
         db::table("highlights").insert(rows).await?;
     }
 
-    Ok(())
+    Ok(counts)
 }
 
-pub(crate) async fn import_feedback(feedback: &[FeedbackRow]) -> laravel::Result<()> {
+pub(crate) async fn import_feedback(feedback: &[FeedbackRow]) -> laravel::Result<Counts> {
+    let existing: HashSet<u64> = Feedback::query()
+        .get()
+        .await?
+        .into_iter()
+        .map(|feedback| feedback.id)
+        .collect();
+    let mut counts = Counts::default();
     let mut rows = Vec::new();
 
     for entry in feedback {
+        if existing.contains(&entry.id) {
+            counts.skipped += 1;
+            continue;
+        }
         let created_at = timestamp(&entry.created_at)?;
         rows.push(values! {
             id: entry.id,
@@ -412,17 +489,23 @@ pub(crate) async fn import_feedback(feedback: &[FeedbackRow]) -> laravel::Result
             updated_at: created_at,
             deleted_at: optional_timestamp(&entry.deleted_at)?,
         });
+        counts.imported += 1;
+        counts.deleted += usize::from(entry.deleted_at.is_some());
     }
 
     if !rows.is_empty() {
         db::table("feedback").insert(rows).await?;
     }
 
-    Ok(())
+    Ok(counts)
 }
 
-/// Inserts the settings row.
-pub(crate) async fn import_settings(settings: &SettingsRow) -> laravel::Result<()> {
+/// Inserts the settings row unless one exists. Returns whether it was inserted.
+pub(crate) async fn import_settings(settings: &SettingsRow) -> laravel::Result<bool> {
+    if Setting::query().exists().await? {
+        return Ok(false);
+    }
+
     let now = laravel::now().timestamp();
     db::table("settings")
         .insert(values! {
@@ -449,7 +532,7 @@ pub(crate) async fn import_settings(settings: &SettingsRow) -> laravel::Result<(
         })
         .await?;
 
-    Ok(())
+    Ok(true)
 }
 
 /// Puts the sample bookings in, after the users, the tours and the departures they refer to. The ids of the sample's

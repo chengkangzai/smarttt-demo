@@ -1,57 +1,73 @@
-{% extends "layout" %}
+{% extends "layouts.app" %}
 
 {% block content %}
-    <div class="band">
-        <div class="wrap find">
-            <form action="/tours/search" method="GET" class="search search-wide">
-                <div class="search-q">
-                    <label for="q">{{ __("City, country or tour code") }}</label>
-                    <input type="text" id="q" name="q" value="{{ q }}" autocomplete="off">
-                </div>
-                <div class="search-c">
-                    <label for="category">{{ __("Category") }}</label>
-                    <select id="category" name="category">
-                        <option value="">{{ __("All") }}</option>
-                        {% for option in categories %}
-                            <option value="{{ option }}"{% if option == category %} selected{% endif %}>{{ option }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <button type="submit" class="btn">{{ __("Find tours") }}</button>
-            </form>
-            {% if total %}
-                <h1 class="display display-mid">{{ trans_choice(total, ":count tour", ":count tours") }}</h1>
-            {% else %}
-                <h1 class="display display-mid">{{ __("No tours match") }}</h1>
-                <p class="all-link"><a class="btn" href="/tours/search">{{ __("All tours") }}</a></p>
-            {% endif %}
+    <div>
+        <div class="grid w-full place-items-center border-t-2 border-gray-700 bg-gray-800 bg-cover bg-center bg-no-repeat py-8 px-4">
+            <div class="container bg-white/30 p-2 md:rounded">
+                <form action="/tours/search" method="GET" class="flex flex-col gap-2 bg-white p-2 md:flex-row md:rounded">
+                    <div class="w-full rounded-lg border p-2">
+                        <h3 class="px-2 pb-1 text-lg font-bold">{{ __("Keyword") }}</h3>
+                        <div class="flex w-full flex-col gap-1">
+                            <input type="text" class="rounded-lg" id="q" name="q" value="{{ q }}" placeholder="{{ __("Keyword") }}" aria-label="{{ __("Keyword") }}">
+                        </div>
+                    </div>
+                    <div class="rounded-lg border p-2 md:hidden">
+                        <h3 class="px-2 pb-1 text-lg font-bold">{{ __("Category") }}</h3>
+                        <div class="flex w-full flex-col gap-1">
+                            <label for="category" class="px-2 text-sm opacity-70">{{ __("Category") }}</label>
+                            <select id="category" name="category" class="rounded-lg">
+                                <option value="">{{ __("All") }}</option>
+                                {% for option in categories %}
+                                    <option value="{{ option }}"{% if option == category %} selected{% endif %}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <input value="{{ __("Search") }}" type="submit" class="my-auto rounded bg-green-500 py-2 px-4 text-white hover:bg-green-600 hover:text-gray-50">
+                        <small>{{ __("Powered by") }}
+                            <img class="h-4" src="/icons/algolia.png" alt="Powered By Algolia">
+                        </small>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="container mx-auto my-4 px-4 md:px-0">
+            <div class="flex grow flex-col gap-6 md:basis-2/3">
+                {% for tour in tours %}
+                    <a href="/tours/{{ tour.slug|urlencode }}" class="flex w-full flex-col gap-4 rounded-lg border-2 border-gray-200 p-4 no-underline shadow-lg transition duration-300 hover:shadow-xl md:flex-row">
+                        <div class="max-w-screen-sm md:max-w-xs">
+                            {% if tour.thumbnail_url %}
+                                <img src="{{ tour.thumbnail_url }}" alt="Image of {{ tour.name }}" class="aspect-video rounded-t-lg md:rounded-t-none md:rounded-l-lg"{% if loop.index > 2 %} loading="lazy"{% endif %}>
+                            {% endif %}
+                        </div>
+                        <div class="container mx-auto flex flex-col justify-between">
+                            <div class="pb-1 text-2xl font-bold transition duration-300 hover:text-indigo-500 md:py-2 md:text-3xl">{{ tour.name }}</div>
+                            <div>
+                                {% for country in tour.countries %}
+                                    <span class="m-1 inline-block rounded-full bg-amber-200 py-1 px-4 text-sm font-bold">{{ country }}</span>
+                                {% endfor %}
+                            </div>
+                            <div>
+                                <p>{{ __("Tour Code : ") }}<span class="font-semibold">{{ tour.tour_code }}</span></p>
+                            </div>
+                        </div>
+                    </a>
+                {% else %}
+                    <div class="flex flex-col items-center justify-center space-y-4">
+                        <h1 class="text-3xl font-bold">{{ __("No tours found") }}</h1>
+                    </div>
+                {% endfor %}
+                {% if more_limit %}
+                    <div class="container mx-auto py-4 text-center">
+                        <a href="/tours/search?q={{ q|urlencode }}&amp;category={{ category|urlencode }}&amp;limit={{ more_limit }}"
+                            class="mx-auto inline-flex items-center space-x-2 rounded-full bg-indigo-500 px-5 py-3 text-white transition duration-300 hover:bg-indigo-600 focus:outline-none focus:ring focus:ring-indigo-200">
+                            <span>{{ __("Load More Tours") }}</span>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
         </div>
     </div>
-    {% if tours %}
-        <div class="wrap results">
-            <ul class="board board-photos">
-                {% for tour in tours %}
-                    <li>
-                        <a href="/tours/{{ tour.slug|urlencode }}" data-board-row>
-                            <span class="cell-photo">
-                                {% if tour.thumbnail_url %}<img src="{{ tour.thumbnail_url }}" alt="{{ __("Photo of :name", name=tour.name) }}" width="1024" height="683"{% if loop.index > 2 %} loading="lazy"{% endif %}>{% endif %}
-                            </span>
-                            <span class="cell-info">
-                                <span class="cell-where">{{ tour.countries|join(", ") }}</span>
-                                <span class="cell-name">{{ tour.name }}</span>
-                                <span class="cell-code">{{ tour.tour_code }}</span>
-                            </span>
-                            <span class="cell-days">{{ trans_choice(tour.days, ":count day", ":count days") }}</span>
-                            {% if tour.next %}
-                                <span class="cell-next"><span class="cell-date">{{ tour.next.date }}</span><span class="cell-price">{{ tour.next.price }}</span></span>
-                            {% endif %}
-                        </a>
-                    </li>
-                {% endfor %}
-            </ul>
-            {% if more_limit %}
-                <p class="board-end"><a class="btn" href="/tours/search?q={{ q|urlencode }}&amp;category={{ category|urlencode }}&amp;limit={{ more_limit }}">{{ __("Show more tours") }}</a></p>
-            {% endif %}
-        </div>
-    {% endif %}
 {% endblock %}

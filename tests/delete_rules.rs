@@ -25,7 +25,7 @@ async fn deleted(tour: &Tour) -> laravel::Result<bool> {
     Ok(Tour::find_or_fail(tour.id).await?.deleted_at.is_some())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_tour_with_packages_stays_and_the_message_says_to_make_it_inactive(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -48,7 +48,7 @@ async fn a_tour_with_packages_stays_and_the_message_says_to_make_it_inactive(app
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_tour_with_packages_in_the_trash_only_can_go(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -64,7 +64,7 @@ async fn a_tour_with_packages_in_the_trash_only_can_go(app: Application) -> lara
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn several_tours_at_once_lose_the_ones_without_packages_and_keep_the_others(
     app: Application,
 ) -> laravel::Result<()> {
@@ -101,7 +101,7 @@ async fn several_tours_at_once_lose_the_ones_without_packages_and_keep_the_other
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_package_going_to_the_trash_frees_its_tour(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -121,7 +121,7 @@ async fn a_package_going_to_the_trash_frees_its_tour(app: Application) -> larave
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_flight_that_a_package_uses_stays(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let (used, trashed_use, free) = (
@@ -174,6 +174,23 @@ async fn a_flight_that_a_package_uses_stays(app: Application) -> laravel::Result
         (gone(&used).await?, gone(&trashed_use).await?, gone(&free).await?),
         (false, false, true)
     );
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_a_tour_goes_to_the_trash_as_before(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    let tour = Tour::factory().create().await?;
+    // Rows that no page of Ashween reads or writes, and which its tours' deletion doesn't ask about.
+    create!(Package::factory() { tour: &tour }).await?;
+
+    app.halogen()
+        .call_action::<TourResource, DeleteAction>(tour.id, ())
+        .acting_as(&admin)
+        .await;
+
+    assert!(deleted(&tour).await?);
 
     Ok(())
 }

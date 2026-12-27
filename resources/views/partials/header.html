@@ -1,0 +1,80 @@
+{% import "partials.language-menu" as languages %}
+<header class="top-0 z-50 w-full">
+    <div class="bg-gray-700 text-gray-200">
+        <div class="container mx-auto flex hidden flex-col px-4 py-1 md:flex md:flex-row md:items-center md:justify-between">
+            <p class="inline px-2 text-xs">
+                <svg class="inline h-5 w-5" aria-hidden="true">
+                    <use href="/icons/sprite.svg#cil-phone"></use>
+                </svg>
+                {{ setting.company_phone }}
+            </p>
+            <p class="inline px-2 text-xs">
+                <svg class="inline-block h-6 w-6 pb-1" aria-hidden="true">
+                    <use href="/icons/sprite.svg#cil-envelope-closed"></use>
+                </svg>
+                {{ setting.company_email }}
+            </p>
+            {% if setting.multi_language_enable %}
+                <div class="hidden flex-grow flex-col gap-2 md:flex md:flex-row md:justify-end md:pb-0">
+                    <div class="relative inline">
+                        <button type="button" data-menu="language-desktop" aria-expanded="false" aria-controls="language-desktop"
+                            class="group focus:shadow-outline cursor-pointer rounded bg-transparent py-1 px-2 text-gray-200 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none">
+                            <span>
+                                {{ __("Language") }}
+                                <svg class="inline h-5 w-5" aria-hidden="true"><use href="/icons/sprite.svg#globe"></use></svg>
+                                <svg class="inline h-4 w-4 transform transition-transform duration-200 group-aria-expanded:rotate-180" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                            </span>
+                        </button>
+                        <div id="language-desktop" data-panel class="absolute right-0 mt-1 hidden w-full origin-top-right rounded-md shadow-lg data-[open]:block md:w-48">
+                            <div class="rounded-md bg-gray-800 p-1 shadow-lg">
+                                {{ languages.links(locale) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="hidden flex-grow flex-col gap-2 md:flex md:flex-row md:justify-end md:pb-0"></div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="bg-gray-800 text-gray-200">
+        <div class="container mx-auto flex flex-col px-4 py-2 md:flex-row md:items-center md:justify-between">
+            <div class="flex flex-row items-center justify-between">
+                <a href="/" class="focus:shadow-outline rounded-lg text-lg font-bold uppercase tracking-widest hover:text-gray-300 focus:outline-none">
+                    {{ setting.site_name }}
+                </a>
+                <button type="button" data-menu="main-menu" aria-expanded="false" aria-controls="main-menu" aria-label="Menu"
+                    class="group focus:shadow-outline rounded-lg focus:outline-none md:hidden">
+                    <svg class="h-6 w-6 group-aria-expanded:hidden" aria-hidden="true"><use href="/icons/sprite.svg#menu"></use></svg>
+                    <svg class="hidden h-6 w-6 group-aria-expanded:block" aria-hidden="true"><use href="/icons/sprite.svg#close"></use></svg>
+                </button>
+            </div>
+            <nav id="main-menu" data-panel data-dismiss="never"
+                class="hidden flex-grow flex-col gap-2 py-2 text-center data-[open]:flex md:flex md:flex-row md:justify-end md:py-0">
+                <a href="/admin" class="my-auto rounded border bg-transparent p-2 font-medium leading-none text-gray-200 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none">
+                    {{ __("Login") }}
+                </a>
+                <a href="/admin" class="my-auto rounded border bg-transparent p-2 font-medium leading-none text-gray-200 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none">
+                    {{ __("Register") }}
+                </a>
+                {% if setting.multi_language_enable %}
+                    <div class="md:hidden">
+                        <button type="button" data-menu="language-mobile" aria-expanded="false" aria-controls="language-mobile"
+                            class="group my-auto block w-full rounded border bg-transparent p-2 font-medium leading-none text-gray-200 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none">
+                            <span>
+                                {{ __("Language") }}
+                                <svg class="inline h-5 w-5" aria-hidden="true"><use href="/icons/sprite.svg#globe"></use></svg>
+                                <svg class="inline h-4 w-4 transform transition-transform duration-200 group-aria-expanded:rotate-180" aria-hidden="true"><use href="/icons/sprite.svg#chevron-down"></use></svg>
+                            </span>
+                        </button>
+                        <div id="language-mobile" data-panel class="absolute left-1/2 mx-auto hidden origin-top-right rounded-md shadow-lg data-[open]:block md:w-48">
+                            <div class="rounded-md bg-gray-800 shadow-lg">
+                                {{ languages.links(locale) }}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </nav>
+        </div>
+    </div>
+</header>

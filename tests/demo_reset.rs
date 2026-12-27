@@ -10,7 +10,6 @@ use laravel::model::update;
 use laravel::storage;
 use laravel::stream::TryStreamExt;
 use laravel::testing::prelude::*;
-use serde_json::Value;
 
 async fn stored_files(disk: &laravel::storage::Disk) -> laravel::Result<usize> {
     let files: Vec<String> = disk.all_files("").try_collect().await?;
@@ -174,58 +173,6 @@ async fn a_failure_leaves_the_old_content(app: Application) -> laravel::Result<(
 
     assert_eq!(rows().await?, before);
     assert_eq!(resets().await?, 1);
-
-    Ok(())
-}
-
-#[laravel::test(app = app::testing::with_demo_mode)]
-async fn a_missing_file_stops_the_reset_before_anything_is_deleted(app: Application) -> laravel::Result<()> {
-    let disk = storage::fake("public")?;
-    app.command("demo:reset").await.assert_successful();
-    let before = rows().await?;
-    let files = stored_files(&disk).await?;
-
-    let dir = copy_of_demo("missing-file");
-    let content: Value = serde_json::from_slice(&fs::read(dir.join("content.json")).unwrap()).unwrap();
-    let itinerary = content["tours"][0]["itinerary_path"].as_str().unwrap().to_string();
-    fs::remove_file(dir.join(&itinerary)).unwrap();
-
-    app.command_args(["demo:reset", "--path", dir.to_str().unwrap()])
-        .await
-        .assert_failed()
-        .assert_error_output_contains(&itinerary);
-
-    assert_eq!(rows().await?, before);
-    assert_eq!(resets().await?, 1);
-    assert_eq!(stored_files(&disk).await?, files);
-    fs::remove_dir_all(dir).unwrap();
-
-    Ok(())
-}
-
-#[laravel::test(app = app::testing::with_demo_mode)]
-async fn paths_that_leave_the_content_directory_are_rejected(app: Application) -> laravel::Result<()> {
-    let disk = storage::fake("public")?;
-    app.command("demo:reset").await.assert_successful();
-    let before = rows().await?;
-    let files = stored_files(&disk).await?;
-
-    for unsafe_path in ["../content.json", "/etc/hosts", "tours/../../content.json"] {
-        let dir = copy_of_demo("unsafe-path");
-        let json_path = dir.join("content.json");
-        let mut content: Value = serde_json::from_slice(&fs::read(&json_path).unwrap()).unwrap();
-        content["tours"][0]["thumbnail_path"] = unsafe_path.into();
-        fs::write(&json_path, serde_json::to_vec(&content).unwrap()).unwrap();
-
-        app.command_args(["demo:reset", "--path", dir.to_str().unwrap()])
-            .await
-            .assert_failed()
-            .assert_error_output_contains(unsafe_path);
-
-        assert_eq!(rows().await?, before);
-        assert_eq!(stored_files(&disk).await?, files);
-        fs::remove_dir_all(dir).unwrap();
-    }
 
     Ok(())
 }

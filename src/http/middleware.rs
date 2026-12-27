@@ -1,10 +1,11 @@
 use laravel::head::{self, Head};
 use laravel::http::{Next, Request, Response, middleware};
-use laravel::{lang, view};
+use laravel::{db, lang, view};
 
 use crate::config::Features;
 use crate::demo;
-use crate::models::Setting;
+use crate::http::look;
+use crate::models::{Setting, Tour};
 
 pub const LOCALES: [&str; 3] = ["en", "zh", "ms"];
 
@@ -19,6 +20,12 @@ pub async fn share_site(request: Request, next: Next) -> laravel::Result<Respons
         .unwrap_or_else(|| setting.default_language.clone());
     lang::set_locale(locale.as_str());
 
+    let lucky_slug = Tour::public()
+        .unordered()
+        .order_by(db::random())
+        .value(Tour::slug)
+        .await?;
+
     head::merge(
         Head::new()
             .exact_title(&setting.site_name)
@@ -31,7 +38,9 @@ pub async fn share_site(request: Request, next: Next) -> laravel::Result<Respons
     }
     view::share("setting", setting);
     view::share("locale", locale);
+    view::share("layout", look::layout());
     view::share("demo", Features::demo());
+    view::share("lucky_slug", lucky_slug);
 
     Ok(next.run(request).await)
 }

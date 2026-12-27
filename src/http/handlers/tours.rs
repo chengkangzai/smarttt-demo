@@ -8,7 +8,9 @@ use laravel::storage;
 use laravel::view::View;
 use serde::Serialize;
 
+use crate::config::Features;
 use crate::http::handlers::departures::{self, Next};
+use crate::http::look;
 use crate::models::Tour;
 
 /// A tour with its photo resolved to a URL, as the home and search pages list it.
@@ -85,9 +87,11 @@ pub async fn index(Query(search): Query<Search>) -> laravel::Result<View> {
     tours.truncate(limit as usize);
     let ids: Vec<u64> = tours.iter().map(|tour| tour.id).collect();
     let mut tours = TourCard::from_tours(tours).await?;
-    let mut next = departures::next_of(ids.clone()).await?;
-    for (card, id) in tours.iter_mut().zip(ids) {
-        card.next = next.remove(&id).as_ref().and_then(Next::of);
+    if Features::demo() {
+        let mut next = departures::next_of(ids.clone()).await?;
+        for (card, id) in tours.iter_mut().zip(ids) {
+            card.next = next.remove(&id).as_ref().and_then(Next::of);
+        }
     }
 
     let categories: BTreeSet<String> = Tour::public()
@@ -100,7 +104,7 @@ pub async fn index(Query(search): Query<Search>) -> laravel::Result<View> {
     head::merge(Head::new().exact_title(lang::get!("Search")));
 
     Ok(view(
-        "tours.index",
+        look::template("tours.index"),
         data! { total, tours, categories, more_limit, q => search.q, category => search.category },
     ))
 }
@@ -138,12 +142,15 @@ pub async fn show(Params(slug): Params<String>) -> laravel::Result<View> {
     let highlights = tour.visible_highlights().get().await?;
     let thumbnail_url = public_url(tour.thumbnail_path.as_deref()).await?;
     let itinerary_url = public_url(tour.itinerary_path.as_deref()).await?;
-    let departures = departures::of_tour(&tour).await?;
+    let departures = match Features::demo() {
+        true => departures::of_tour(&tour).await?,
+        false => Vec::new(),
+    };
 
     head::merge(Head::new().exact_title(&tour.name));
 
     Ok(view(
-        "tours.show",
+        look::template("tours.show"),
         data! { tour, highlights, thumbnail_url, itinerary_url, departures },
     ))
 }

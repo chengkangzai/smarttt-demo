@@ -481,3 +481,40 @@ async fn a_tour_page_runs_the_same_queries_for_one_departure_and_for_three(app: 
 
     Ok(())
 }
+
+// Ashween and the agency-only site
+
+async fn reads_no_departures(app: Application) -> laravel::Result<()> {
+    storage::fake("public")?;
+    let admin = app::models::User::factory().admin().create().await?;
+    let _ = admin;
+    let tour = create!(Tour::factory() { name: "Penang Getaway", slug: "penang-getaway" }).await?;
+    depart(&tour, civil::date(2031, 3, 1), &[("Adult", 218_000)]).await?;
+
+    for path in ["/", "/tours/search", "/tours/penang-getaway"] {
+        let queries = queries_of(&app, path).await;
+        assert!(
+            queries
+                .iter()
+                .all(|sql| !sql.contains("packages") && !sql.contains("flights") && !sql.contains("package_prices")),
+            "{path} reads the departure tables: {queries:#?}"
+        );
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_dont_see("RM ")
+            .assert_dont_see_text("Departures");
+    }
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn ashween_pages_read_and_show_no_departures(app: Application) -> laravel::Result<()> {
+    reads_no_departures(app).await
+}
+
+#[laravel::test(app = app::testing::with_agency_features)]
+async fn the_agency_site_without_the_demo_keeps_the_public_pages_as_they_were(app: Application) -> laravel::Result<()> {
+    reads_no_departures(app).await
+}

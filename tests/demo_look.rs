@@ -1,4 +1,5 @@
-//! The public pages have their own design, "Departures": airport-sign yellow and navy, with the tours as a board.
+//! The demo's public pages have their own design, "Departures", in their own templates and assets. Ashween's pages
+//! keep theirs.
 
 use app::models::{Highlight, Tour};
 use laravel::storage;
@@ -41,18 +42,31 @@ fn tags<'a>(page: &'a str, start: &str) -> Vec<&'a str> {
         .collect()
 }
 
-// Templates and assets
+// Which templates and assets each switch loads
+
+#[laravel::test]
+async fn ashween_keeps_its_templates_and_assets(app: Application) {
+    for path in ["/", "/tours/search"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_dont_see("data-look=")
+            .assert_see("/build/assets/app-")
+            .assert_dont_see("/build/assets/smarttt-");
+    }
+}
 
 #[laravel::test(app = app::testing::with_demo_mode)]
-async fn the_pages_load_their_own_templates_and_assets(app: Application) -> laravel::Result<()> {
+async fn the_demo_loads_its_own_templates_and_assets(app: Application) -> laravel::Result<()> {
     first_visit(&app).await?;
 
     for path in ["/", "/tours/search", &format!("/tours/{BALI}")] {
         app.get(path)
             .await
             .assert_ok()
-            .assert_see("<html lang=\"en\">")
-            .assert_see("/build/assets/app-")
+            .assert_see("<html lang=\"en\" data-look=\"smarttt\">")
+            .assert_see("/build/assets/smarttt-")
+            .assert_dont_see("/build/assets/app-")
             .assert_dont_see("/icons/sprite.svg");
     }
 
@@ -70,7 +84,8 @@ async fn the_slow_down_page_is_the_demos_too(app: Application) -> laravel::Resul
         .form([("content", "Hello again")])
         .await
         .assert_status(429)
-        .assert_see("/build/assets/app-")
+        .assert_see("data-look=\"smarttt\"")
+        .assert_see("/build/assets/smarttt-")
         .assert_see_text("Please slow down")
         .assert_see_text("Smart TT");
 
@@ -497,7 +512,7 @@ async fn no_public_page_names_what_the_demo_does_not_have_or_calls_another_site(
             let page = page.replace("http://localhost/", "/");
             let lower = page.to_lowercase();
 
-            for word in ["stripe", "algolia", "register", "fonts.g"] {
+            for word in ["stripe", "algolia", "register", "ashween", "fonts.g"] {
                 assert!(!lower.contains(word), "{path} in {locale} mentions {word}");
             }
             for mark in ["→", "·", "•"] {

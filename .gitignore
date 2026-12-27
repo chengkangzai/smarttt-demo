@@ -20,4 +20,6 @@
 /target
 Thumbs.db
 
+/.plugin-config
+/tests/visual/output
 /storage/app/

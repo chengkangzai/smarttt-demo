@@ -29,7 +29,7 @@ async fn highlight(tour: &Tour, place: &'static str, description: &'static str) 
 }
 
 async fn catalogue() -> laravel::Result<()> {
-    let penang = tour("Penang Escape", "DEMO_PENANG", "1", "Malaysia").await?;
+    let penang = tour("Penang Escape", "PNG_01", "1", "Malaysia").await?;
     highlight(&penang, "Penang Hill", "Take the funicular.").await?;
     let phuket = tour("Phuket Beach", "PHK_02", "2", "Thailand").await?;
     highlight(&phuket, "Patong", "Watch the sunset.").await?;
@@ -60,9 +60,9 @@ async fn an_empty_search_lists_every_active_tour(app: Application) -> laravel::R
         .assert_see("Hanoi Food Walk")
         .assert_dont_see("Quiet Tour")
         .assert_dont_see("Removed Tour")
-        .assert_see_text("DEMO_PENANG")
+        .assert_see_text("Tour Code : PNG_01")
         .assert_see_text("Malaysia")
-        .assert_dont_see("No tours match");
+        .assert_dont_see("No tours found");
 
     Ok(())
 }
@@ -131,7 +131,7 @@ async fn search_matches_highlight_places_and_text(app: Application) -> laravel::
 
 #[laravel::test]
 async fn search_ignores_deleted_highlights(app: Application) -> laravel::Result<()> {
-    let tour = tour("Penang Escape", "DEMO_PENANG", "1", "Malaysia").await?;
+    let tour = tour("Penang Escape", "PNG_01", "1", "Malaysia").await?;
     Highlight::factory()
         .for_(Highlight::tour, &tour)
         .deleted()
@@ -142,7 +142,7 @@ async fn search_ignores_deleted_highlights(app: Application) -> laravel::Result<
     app.get("/tours/search?q=secret+cove")
         .await
         .assert_ok()
-        .assert_see_text("No tours match")
+        .assert_see_text("No tours found")
         .assert_dont_see("Penang Escape");
 
     Ok(())
@@ -168,8 +168,8 @@ async fn a_search_without_matches_says_so(app: Application) -> laravel::Result<(
     app.get("/tours/search?q=zzzz")
         .await
         .assert_ok()
-        .assert_see_text("No tours match")
-        .assert_dont_see("Show more tours");
+        .assert_see_text("No tours found")
+        .assert_dont_see("Load More Tours");
 
     Ok(())
 }
@@ -257,7 +257,7 @@ async fn the_category_select_lists_each_category_once_and_keeps_the_choice(app: 
 #[laravel::test]
 async fn the_category_select_shows_category_names_and_filters_by_name(app: Application) -> laravel::Result<()> {
     tour("Hanoi Food Walk", "HAN_03", "Asia", "Vietnam").await?;
-    tour("Penang Escape", "DEMO_PENANG", "Southeast Asia", "Malaysia").await?;
+    tour("Penang Escape", "PNG_01", "Southeast Asia", "Malaysia").await?;
 
     app.get("/tours/search?category=Asia")
         .await
@@ -271,7 +271,7 @@ async fn the_category_select_shows_category_names_and_filters_by_name(app: Appli
 }
 
 #[laravel::test]
-async fn results_come_six_at_a_time_with_a_show_more_link(app: Application) -> laravel::Result<()> {
+async fn results_come_six_at_a_time_with_a_load_more_link(app: Application) -> laravel::Result<()> {
     for name in [
         "Tour A", "Tour B", "Tour C", "Tour D", "Tour E", "Tour F", "Tour G", "Tour H",
     ] {
@@ -283,20 +283,20 @@ async fn results_come_six_at_a_time_with_a_show_more_link(app: Application) -> l
         .assert_ok()
         .assert_see("Tour F")
         .assert_dont_see("Tour G")
-        .assert_see_text("Show more tours")
+        .assert_see_text("Load More Tours")
         .assert_see("href=\"/tours/search?q=tour&amp;category=1&amp;limit=12\"");
 
     app.get("/tours/search?q=tour&category=1&limit=12")
         .await
         .assert_ok()
         .assert_see("Tour H")
-        .assert_dont_see("Show more tours");
+        .assert_dont_see("Load More Tours");
 
     Ok(())
 }
 
 #[laravel::test]
-async fn exactly_six_results_need_no_show_more_link(app: Application) -> laravel::Result<()> {
+async fn exactly_six_results_need_no_load_more_link(app: Application) -> laravel::Result<()> {
     for name in ["Tour A", "Tour B", "Tour C", "Tour D", "Tour E", "Tour F"] {
         tour(name, "CODE", "1", "Malaysia").await?;
     }
@@ -305,7 +305,7 @@ async fn exactly_six_results_need_no_show_more_link(app: Application) -> laravel
         .await
         .assert_ok()
         .assert_see("Tour F")
-        .assert_dont_see("Show more tours");
+        .assert_dont_see("Load More Tours");
 
     Ok(())
 }
@@ -326,7 +326,7 @@ async fn results_link_to_their_tour_pages_with_the_photo(app: Application) -> la
         .assert_ok()
         .assert_see("href=\"/tours/penang-escape\"")
         .assert_see("/storage/tours/thumbnails/penang-escape.jpg")
-        .assert_see("alt=\"Photo of Penang Escape\"");
+        .assert_see("alt=\"Image of Penang Escape\"");
 
     Ok(())
 }
@@ -352,17 +352,16 @@ async fn a_garbage_limit_falls_back_to_six(app: Application) -> laravel::Result<
     Ok(())
 }
 
-#[laravel::test(app = app::testing::with_demo_mode)]
-async fn the_category_select_shows_the_names_of_the_sample_categories(app: Application) -> laravel::Result<()> {
+#[laravel::test]
+async fn the_category_select_shows_the_names_of_the_imported_categories(app: Application) -> laravel::Result<()> {
     storage::fake("public")?;
-    app.command("demo:reset").await.assert_successful();
+    app.command("content:import").await.assert_successful();
 
     app.get("/tours/search")
         .await
         .assert_ok()
         .assert_see_html("<option value=\"Asia\">Asia</option>")
         .assert_see_html("<option value=\"Southeast Asia\">Southeast Asia</option>")
-        .assert_see_html("<option value=\"Europe\">Europe</option>")
         .assert_dont_see_html("<option value=\"0\"")
         .assert_dont_see_html("<option value=\"3\"");
 

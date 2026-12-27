@@ -36,7 +36,7 @@ async fn manager() -> laravel::Result<User> {
     User::factory().role(Role::Manager).create().await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_night_flight_west_is_saved_with_the_times_on_the_ticket(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
 
@@ -54,7 +54,7 @@ async fn a_night_flight_west_is_saved_with_the_times_on_the_ticket(app: Applicat
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_short_flight_west_may_land_at_the_clock_time_it_left(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
 
@@ -68,7 +68,7 @@ async fn a_short_flight_west_may_land_at_the_clock_time_it_left(app: Application
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_flight_that_lands_before_it_leaves_is_refused_with_a_reason(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
 
@@ -97,7 +97,7 @@ async fn a_flight_that_lands_before_it_leaves_is_refused_with_a_reason(app: Appl
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn an_edit_is_checked_the_same_way(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let flight = create!(Flight::factory() {
@@ -135,7 +135,7 @@ async fn an_edit_is_checked_the_same_way(app: Application) -> laravel::Result<()
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_flight_needs_known_airports_and_a_price_that_is_one(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let save = |changes: Value| {

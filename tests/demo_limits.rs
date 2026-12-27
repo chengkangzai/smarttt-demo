@@ -354,7 +354,6 @@ async fn the_name_contact_details_and_social_links_stay_as_they_are(app: Applica
             .set(SiteSettings::default_tour_days, days)
             .set(SiteSettings::default_tour_nights, 2u32)
             .set(SiteSettings::default_tour_active, true)
-            .set(SiteSettings::deposit_per_guest_sen, 20_000)
     };
 
     for (site_name, phone, link) in [

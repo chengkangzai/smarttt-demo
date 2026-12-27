@@ -237,7 +237,7 @@ async fn booking_with(name: &str, count: usize) -> laravel::Result<Booking> {
     Ok(booking)
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_invoice_of_a_booking_reads_from_the_booking(_app: Application) -> laravel::Result<()> {
     let booking = booking_with("林伟杰", 2).await?;
     create!(Payment::factory() { booking: &booking, kind: PaymentKind::Deposit, amount_sen: 40_000_u32, method: PaymentMethod::Cash }).await?;
@@ -273,7 +273,7 @@ async fn the_invoice_of_a_booking_reads_from_the_booking(_app: Application) -> l
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_receipt_of_a_payment_says_what_was_received_and_what_is_left(_app: Application) -> laravel::Result<()> {
     let booking = booking_with("Lim Wei Jie", 2).await?;
     let first = create!(Payment::factory() { booking: &booking, kind: PaymentKind::Deposit, amount_sen: 40_000_u32, method: PaymentMethod::Card, card_last_four: "4242" }).await?;
@@ -347,7 +347,7 @@ fn a_receipt_reads_back_whatever_numbers_it_and_its_invoice_have() {
             title: "Receipt".into(),
             number: format!("RE-{:06}", id * 7),
             date: "25 Dec 2026".into(),
-            agency_name: "Smart TT".into(),
+            agency_name: "Ashween Travel".into(),
             agency_lines: vec![", ".into()],
             left: Block {
                 heading: "Received from".into(),

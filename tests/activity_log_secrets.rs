@@ -33,7 +33,7 @@ async fn hash_of(user: &User) -> laravel::Result<String> {
     Ok(User::find_or_fail(user.id).await?.password.as_str().to_string())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_password_change_leaves_neither_password_nor_hash_nor_token(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     db::table("users")
@@ -75,7 +75,7 @@ async fn a_password_change_leaves_neither_password_nor_hash_nor_token(app: Appli
     .await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_user_made_with_a_password_leaves_neither_password_nor_hash(app: Application) -> laravel::Result<()> {
     let admin = User::factory().role(Role::SuperAdmin).create().await?;
 
@@ -96,7 +96,7 @@ async fn a_user_made_with_a_password_leaves_neither_password_nor_hash(app: Appli
     assert_none_of(&["a-long-password-77", &hash, "$2y$"], true).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_password_reset_leaves_neither_password_nor_hash_nor_link_token(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let mail = mail::fake();
@@ -130,7 +130,7 @@ async fn booking() -> laravel::Result<Booking> {
     Ok(booking)
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_payment_with_the_last_four_digits_leaves_no_digits(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;
@@ -151,7 +151,7 @@ async fn a_payment_with_the_last_four_digits_leaves_no_digits(app: Application) 
     assert_none_of(&["7391"], true).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_payment_refused_for_a_whole_card_number_leaves_no_part_of_it(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;
@@ -173,7 +173,7 @@ async fn a_payment_refused_for_a_whole_card_number_leaves_no_part_of_it(app: App
     assert_none_of(&["5500", "0055", "5555", "5559"], false).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_refused_for_a_card_number_in_a_name_leaves_no_part_of_it(app: Application) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
     let package = Package::factory().create().await?;

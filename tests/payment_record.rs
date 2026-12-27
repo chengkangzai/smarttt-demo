@@ -46,7 +46,7 @@ fn said(error: &laravel::Error) -> String {
     format!("{error:?}")
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_full_payment_is_the_whole_total_and_the_server_works_it_out(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking_of(3).await?;
@@ -60,7 +60,7 @@ async fn a_full_payment_is_the_whole_total_and_the_server_works_it_out(_app: App
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deposit_is_the_setting_per_guest_and_at_most_the_total(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     assert_eq!(
@@ -104,7 +104,7 @@ async fn a_deposit_is_the_setting_per_guest_and_at_most_the_total(_app: Applicat
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_balance_is_what_is_left_and_is_paid_once(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking_of(3).await?;
@@ -132,7 +132,7 @@ async fn the_balance_is_what_is_left_and_is_paid_once(_app: Application) -> lara
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_second_full_and_a_full_after_a_deposit_are_refused(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let (first, second) = (booking_of(1).await?, booking_of(2).await?);
@@ -160,7 +160,7 @@ async fn a_second_full_and_a_full_after_a_deposit_are_refused(_app: Application)
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn kinds_are_offered_only_when_they_apply(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking_of(2).await?;
@@ -186,7 +186,7 @@ async fn kinds_are_offered_only_when_they_apply(_app: Application) -> laravel::R
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deleted_booking_takes_no_payment(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking_of(1).await?;
@@ -205,7 +205,7 @@ async fn a_deleted_booking_takes_no_payment(_app: Application) -> laravel::Resul
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn payments_are_deleted_latest_first_and_a_booking_with_payments_stays(_app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking_of(2).await?;
@@ -241,7 +241,7 @@ impl Kinds {
     }
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn only_a_card_payment_may_hold_the_last_four_digits_and_nothing_longer(
     _app: Application,
 ) -> laravel::Result<()> {
@@ -313,7 +313,7 @@ fn a_whole_number_in_a_text_is_seen_and_a_phone_number_or_a_date_is_not() {
     assert!(card::last_four("42424").is_err());
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn no_column_of_the_database_is_meant_for_more_than_four_digits_of_a_card(
     _app: Application,
 ) -> laravel::Result<()> {
@@ -336,7 +336,7 @@ async fn no_column_of_the_database_is_meant_for_more_than_four_digits_of_a_card(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_payment_dated_in_the_future_is_refused_and_one_in_the_past_is_kept(
     _app: Application,
 ) -> laravel::Result<()> {
@@ -359,7 +359,7 @@ async fn a_payment_dated_in_the_future_is_refused_and_one_in_the_past_is_kept(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn who_may_record_or_delete_comes_from_the_permission_table(_app: Application) -> laravel::Result<()> {
     let booking = booking_of(1).await?;
     let (staff, customer) = (

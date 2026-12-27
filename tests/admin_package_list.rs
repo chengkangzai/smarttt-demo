@@ -45,7 +45,7 @@ async fn airline(iata: &str) -> laravel::Result<Airline> {
     Ok(Airline::query().filter(Airline::iata.eq(iata)).first().await?.unwrap())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_list_shows_the_tour_date_price_range_and_seats_of_active_prices_soonest_first(
     app: Application,
 ) -> laravel::Result<()> {
@@ -79,7 +79,7 @@ async fn the_list_shows_the_tour_date_price_range_and_seats_of_active_prices_soo
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_list_searches_by_tour_and_filters_by_tour_active_departure_dates_and_deleted(
     app: Application,
 ) -> laravel::Result<()> {
@@ -133,7 +133,7 @@ async fn the_list_searches_by_tour_and_filters_by_tour_active_departure_dates_an
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_view_page_of_a_package_lists_its_prices_and_its_flights_in_order(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = create!(Tour::factory() { name: "Hanoi Weekend", days: 4 }).await?;
@@ -186,7 +186,7 @@ async fn the_view_page_of_a_package_lists_its_prices_and_its_flights_in_order(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_flights_list_searches_and_filters_by_airline_airports_dates_and_deleted(
     app: Application,
 ) -> laravel::Result<()> {
@@ -264,7 +264,7 @@ async fn the_flights_list_searches_and_filters_by_airline_airports_dates_and_del
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_flights_list_shows_the_soonest_departure_first_with_its_landing_and_type(
     app: Application,
 ) -> laravel::Result<()> {
@@ -306,7 +306,7 @@ async fn the_flights_list_shows_the_soonest_departure_first_with_its_landing_and
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_view_page_writes_the_return_day_like_the_departure_day(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = create!(Tour::factory() { days: 4 }).await?;

@@ -58,7 +58,7 @@ fn form(booking: &Booking) -> Value {
     json!({"contact_name": "Tan Mei Ling", "contact_phone": "+60 3-5550 0100", "notes": "Edited", "id": booking.id})
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn every_role_may_what_the_table_says_of_a_booking_by_screen_and_by_direct_request(
     app: Application,
 ) -> laravel::Result<()> {
@@ -139,7 +139,7 @@ async fn every_role_may_what_the_table_says_of_a_booking_by_screen_and_by_direct
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_made_through_the_form_needs_the_create_right(app: Application) -> laravel::Result<()> {
     let guest = User::factory().create().await?;
 
@@ -154,7 +154,7 @@ async fn a_booking_made_through_the_form_needs_the_create_right(app: Application
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn payments_are_recorded_by_staff_and_up_and_deleted_by_managers(app: Application) -> laravel::Result<()> {
     for (role, records, deletes) in [
         (Role::SuperAdmin, true, true),
@@ -200,7 +200,7 @@ async fn payments_are_recorded_by_staff_and_up_and_deleted_by_managers(app: Appl
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_sees_their_own_bookings_alone_in_every_way_of_asking(app: Application) -> laravel::Result<()> {
     let (me, other) = (user(Role::Customer).await?, user(Role::Customer).await?);
     let mine = booking_for(Some(&me)).await?;
@@ -267,7 +267,7 @@ async fn a_customer_sees_their_own_bookings_alone_in_every_way_of_asking(app: Ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_cannot_touch_another_customers_booking_by_a_direct_request(
     app: Application,
 ) -> laravel::Result<()> {
@@ -308,7 +308,7 @@ async fn a_customer_cannot_touch_another_customers_booking_by_a_direct_request(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn staff_and_up_see_every_booking_the_deleted_ones_too(app: Application) -> laravel::Result<()> {
     let customer = user(Role::Customer).await?;
     let (a, b) = (booking_for(Some(&customer)).await?, booking_for(None).await?);
@@ -339,7 +339,7 @@ async fn staff_and_up_see_every_booking_the_deleted_ones_too(app: Application) -
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_buttons_of_a_booking_follow_its_state_and_the_role(app: Application) -> laravel::Result<()> {
     let manager = user(Role::Manager).await?;
     let booking = booking_for(None).await?;

@@ -703,7 +703,8 @@ impl Payment {
     }
 }
 
-/// Who may do what with the bookings comes from the permission table. A customer reaches their own booking and no other: the page of someone else's is a 404 however they ask.
+/// Who may do what with the bookings comes from the permission table. Without `AGENCY_FEATURES` the screens do not
+/// exist. A customer reaches their own booking and no other: the page of someone else's is a 404 however they ask.
 pub struct BookingPolicy;
 
 #[policy]

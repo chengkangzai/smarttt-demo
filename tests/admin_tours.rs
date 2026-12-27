@@ -142,7 +142,7 @@ async fn the_list_shows_the_tour_columns_and_finds_tours_by_search_and_filters(
     app: Application,
 ) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
-    let penang = create!(Tour::factory() { name: "Penang Island", tour_code: "DEMO_PENANG" }).await?;
+    let penang = create!(Tour::factory() { name: "Penang Island", tour_code: "PNG_01" }).await?;
     let melaka = create!(Tour::factory() { name: "Melaka Walk", tour_code: "MLK_01" }).await?;
     let resting = create!(Tour::factory().inactive() { name: "Resting Tour" }).await?;
     let gone = create!(Tour::factory().deleted() { name: "Gone Tour" }).await?;

@@ -1,31 +1,44 @@
 import '../css/app.css';
-import './behaviour.ts';
+import './behaviour';
 
-// Where the panel sits beside the board, hovering or focusing a row chooses it. Elsewhere a tap opens the tour.
-const beside = window.matchMedia('(min-width: 1060px)');
-const rows = [...document.querySelectorAll<HTMLAnchorElement>('[data-board] [data-board-row]')];
-const photo = document.querySelector<HTMLImageElement>('#panel-photo');
-const line = document.getElementById('panel-line');
-const link = document.getElementById('panel-link') as HTMLAnchorElement | null;
+function setupCarousel(root: HTMLElement): void {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const dotsBox = root.querySelector<HTMLElement>('[data-carousel-dots]');
+    if (!track || !dotsBox) return;
+    const slides = [...track.children] as HTMLElement[];
+    const wide = window.matchMedia('(min-width: 768px)');
 
-function choose(row: HTMLAnchorElement): void {
-    if (!photo || !line || !link) return;
-    rows.forEach((other) => other.toggleAttribute('data-chosen', other === row));
-    if (row.dataset.photo) {
-        photo.src = row.dataset.photo;
-        photo.alt = row.dataset.alt ?? '';
-        photo.hidden = false;
-    } else {
-        photo.hidden = true;
+    const step = (): number => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth);
+    const current = (): number => Math.round(track.scrollLeft / Math.max(step(), 1));
+
+    function mark(): void {
+        const active = current();
+        dotsBox?.querySelectorAll('button').forEach((dot, index) => {
+            dot.setAttribute('aria-current', String(index === active));
+            dot.classList.toggle('bg-gray-700', index === active);
+            dot.classList.toggle('bg-gray-300', index !== active);
+        });
     }
-    line.textContent = row.dataset.line ?? '';
-    link.href = row.href;
+
+    function build(): void {
+        const count = Math.max(1, slides.length - (wide.matches ? 3 : 1) + 1);
+        dotsBox?.replaceChildren(
+            ...Array.from({ length: count }, (_, index) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `${dotsBox.dataset.label ?? ''} ${index + 1}`);
+                dot.className = 'h-2.5 w-2.5 rounded-full';
+                dot.addEventListener('click', () => track?.scrollTo({ left: index * step(), behavior: 'smooth' }));
+                return dot;
+            }),
+        );
+        mark();
+    }
+
+    track.setAttribute('data-ready', '');
+    track.addEventListener('scroll', mark, { passive: true });
+    wide.addEventListener('change', build);
+    build();
 }
 
-for (const row of rows) {
-    const pick = (): void => {
-        if (beside.matches) choose(row);
-    };
-    row.addEventListener('mouseenter', pick);
-    row.addEventListener('focus', pick);
-}
+document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(setupCarousel);

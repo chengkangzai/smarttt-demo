@@ -10,9 +10,6 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
             table.string("password");
             table.remember_token();
             table.timestamps();
-            // A user has at most one role. A deleted user stays in the table.
-            table.string("role").nullable().index();
-            table.soft_deletes();
         })
         .await
 }

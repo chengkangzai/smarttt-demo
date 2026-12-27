@@ -7,9 +7,9 @@ use laravel::testing::prelude::*;
 
 fn settings_form() -> FormData<SiteSettings> {
     FormData::new()
-        .set(SiteSettings::site_name, "Smart TT")
+        .set(SiteSettings::site_name, "Ashween Travel")
         .set(SiteSettings::company_phone, "+60 12 345 6789")
-        .set(SiteSettings::company_email, "hello@example.com")
+        .set(SiteSettings::company_email, "hello@ashween-travel.com")
         .set(SiteSettings::default_language, "en")
         .set(SiteSettings::multi_language_enable, true)
         .set(SiteSettings::whatsapp_enable, true)
@@ -21,7 +21,6 @@ fn settings_form() -> FormData<SiteSettings> {
         .set(SiteSettings::default_tour_days, 3)
         .set(SiteSettings::default_tour_nights, 4)
         .set(SiteSettings::default_tour_active, true)
-        .set(SiteSettings::deposit_per_guest_sen, 20_000)
 }
 
 fn categories(names: &[&str]) -> Vec<String> {

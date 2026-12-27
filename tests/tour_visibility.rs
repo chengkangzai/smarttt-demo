@@ -20,7 +20,7 @@ async fn tours() -> laravel::Result<Tours> {
     })
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_list_of_a_customer_holds_only_the_active_tours(app: Application) -> laravel::Result<()> {
     let tours = tours().await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -35,7 +35,7 @@ async fn the_list_of_a_customer_holds_only_the_active_tours(app: Application) ->
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_search_or_a_filter_does_not_bring_back_what_a_customer_may_not_see(app: Application) -> laravel::Result<()> {
     let tours = tours().await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -77,7 +77,7 @@ async fn a_search_or_a_filter_does_not_bring_back_what_a_customer_may_not_see(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_guessed_id_is_not_found_for_a_customer(app: Application) -> laravel::Result<()> {
     let tours = tours().await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -97,7 +97,7 @@ async fn a_guessed_id_is_not_found_for_a_customer(app: Application) -> laravel::
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_highlights_of_a_tour_a_customer_may_not_see_stay_hidden_too(app: Application) -> laravel::Result<()> {
     let tours = tours().await?;
     let shown = create!(Highlight::factory() { tour_id: tours.active.id }).await?;

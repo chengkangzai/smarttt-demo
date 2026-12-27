@@ -40,7 +40,7 @@ async fn payments_of(booking: &Booking) -> laravel::Result<Vec<Payment>> {
         .await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deposit_then_the_balance_are_recorded_from_the_page_with_amounts_the_server_works_out(
     app: Application,
 ) -> laravel::Result<()> {
@@ -98,7 +98,7 @@ async fn a_deposit_then_the_balance_are_recorded_from_the_page_with_amounts_the_
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_card_number_is_refused_in_the_dialog_and_never_comes_back(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking().await?;
@@ -140,7 +140,7 @@ async fn a_card_number_is_refused_in_the_dialog_and_never_comes_back(app: Applic
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_dialog_asks_for_no_amount_and_for_no_whole_card(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking().await?;
@@ -173,7 +173,7 @@ async fn the_dialog_asks_for_no_amount_and_for_no_whole_card(app: Application) -
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_double_click_pays_once_and_a_deleted_booking_takes_no_payment(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking().await?;
@@ -201,7 +201,7 @@ async fn a_double_click_pays_once_and_a_deleted_booking_takes_no_payment(app: Ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_latest_payment_goes_first_and_the_booking_can_then_be_deleted(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let booking = booking().await?;

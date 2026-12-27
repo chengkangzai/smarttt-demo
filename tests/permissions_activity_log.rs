@@ -56,7 +56,7 @@ fn labels(response: TestResponse) -> Vec<String> {
         .collect()
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_activity_page_opens_for_super_admin_and_manager_only(app: Application) -> laravel::Result<()> {
     walk("the Activity page", |user| {
         let app = app.clone();
@@ -67,7 +67,7 @@ async fn the_activity_page_opens_for_super_admin_and_manager_only(app: Applicati
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn every_address_behind_the_activity_page_is_refused_alike(app: Application) -> laravel::Result<()> {
     for address in [
         "/admin/activity?page=2",
@@ -89,7 +89,7 @@ async fn every_address_behind_the_activity_page_is_refused_alike(app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_menu_lists_activity_after_users_for_super_admin_and_manager_only(app: Application) -> laravel::Result<()> {
     for (role, expected) in ROLES.into_iter().zip(READERS) {
         let user = User::factory().role(role).create().await?;
@@ -105,7 +105,7 @@ async fn the_menu_lists_activity_after_users_for_super_admin_and_manager_only(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_records_history_shows_to_super_admin_and_manager_only(app: Application) -> laravel::Result<()> {
     let tour = Tour::factory().create().await?;
     let package = Package::factory().create().await?;
@@ -157,7 +157,7 @@ async fn a_records_history_shows_to_super_admin_and_manager_only(app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_with_a_booking_of_their_own_gets_no_history(app: Application) -> laravel::Result<()> {
     let customer = User::factory().role(Role::Customer).create().await?;
     let booking = create!(Booking::factory() { customer_id: customer.id }).await?;

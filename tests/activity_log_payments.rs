@@ -52,7 +52,7 @@ fn reported(entry: &Value, field: &str) -> (Value, Value) {
     (change["old"].clone(), change["new"].clone())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn recording_a_deposit_reports_the_receipt_kind_method_and_amount_but_never_the_card(
     app: Application,
 ) -> laravel::Result<()> {
@@ -79,7 +79,7 @@ async fn recording_a_deposit_reports_the_receipt_kind_method_and_amount_but_neve
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_a_payment_reports_the_same_four_values_going_away(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;
@@ -110,7 +110,7 @@ async fn deleting_a_payment_reports_the_same_four_values_going_away(app: Applica
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_refused_payment_leaves_nothing(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;

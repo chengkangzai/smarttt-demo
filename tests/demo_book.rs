@@ -259,6 +259,20 @@ fn only_a_page_of_the_panel_is_returned_to() {
     }
 }
 
+#[laravel::test(app = app::testing::with_agency_features)]
+async fn without_the_demo_the_tour_page_has_no_departures_and_no_book(app: Application) -> laravel::Result<()> {
+    storage::fake("public")?;
+    let tour = tour().await?;
+    let (package, _) = depart(&tour, civil::date(2031, 2, 4), &[("Adult", 5)]).await?;
+
+    let html = app.get("/tours/penang-getaway").await.text();
+
+    assert!(!html.contains(">Book<") && !html.contains("Sold out"), "{html}");
+    assert!(!html.contains(&format!("fill[package_id]={}", package.id)));
+
+    Ok(())
+}
+
 #[laravel::test(app = app::testing::with_demo_mode)]
 async fn the_sign_in_buttons_ask_in_json_and_are_told_where_to_go(app: Application) -> laravel::Result<()> {
     quiet_demo(&app).await?;

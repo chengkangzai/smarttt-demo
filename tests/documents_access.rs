@@ -1,5 +1,6 @@
 //! Who gets an invoice or a receipt. Whoever may view the booking does, with a PDF that is named and not cached by a
-//! shared cache; anyone else gets the same 404 as for an id that does not exist.
+//! shared cache; anyone else gets the same 404 as for an id that does not exist, and so does a site without
+//! `AGENCY_FEATURES`.
 
 use app::models::{Booking, BookingGuest, Package, PackagePrice, Payment, Role, User};
 use laravel::model::create;
@@ -36,7 +37,7 @@ fn receipt(case: &Case) -> String {
     format!("/payments/{}/receipt.pdf", case.payment.id)
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_pdf_is_a_named_pdf_that_a_shared_cache_must_not_keep(app: Application) -> laravel::Result<()> {
     let manager = user(Role::Manager).await?;
     let case = booking_of(None).await?;
@@ -65,7 +66,7 @@ async fn the_pdf_is_a_named_pdf_that_a_shared_cache_must_not_keep(app: Applicati
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn every_role_that_may_view_the_booking_gets_both_documents(app: Application) -> laravel::Result<()> {
     for role in [Role::SuperAdmin, Role::Manager, Role::Staff] {
         let who = user(role).await?;
@@ -91,7 +92,7 @@ async fn every_role_that_may_view_the_booking_gets_both_documents(app: Applicati
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn anyone_else_gets_the_same_404_as_for_an_id_that_is_not_there(app: Application) -> laravel::Result<()> {
     let (me, other) = (user(Role::Customer).await?, user(Role::Customer).await?);
     let theirs = booking_of(Some(&other)).await?;
@@ -163,6 +164,23 @@ async fn anyone_else_gets_the_same_404_as_for_an_id_that_is_not_there(app: Appli
             .as_u16(),
         404
     );
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_both_addresses_are_not_found_for_everyone(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    let case = booking_of(None).await?;
+
+    for address in [invoice(&case), receipt(&case)] {
+        assert_eq!(
+            app.get(&address).acting_as(&admin).await.status().as_u16(),
+            404,
+            "{address}"
+        );
+        assert_eq!(app.get(&address).await.status().as_u16(), 404, "{address}");
+    }
 
     Ok(())
 }

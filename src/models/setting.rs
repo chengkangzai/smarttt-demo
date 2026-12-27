@@ -56,7 +56,7 @@ impl Setting {
         let row = Setting::query().order_by(Setting::id).first().await?;
 
         Ok(row.unwrap_or_else(|| Setting {
-            site_name: "Smart TT".into(),
+            site_name: "Ashween Travel".into(),
             default_language: "en".into(),
             multi_language_enable: true,
             tour_categories: Json(

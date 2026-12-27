@@ -4,6 +4,7 @@ use laravel::testing::prelude::*;
 
 fn app_with_mailer(mailer: &str, demo: &str) -> Application {
     app::testing::configure()
+        .with_env("AGENCY_FEATURES", "true")
         .with_env("DEMO_MODE", demo)
         .with_env("MAIL_MAILER", mailer)
         .with_env("MAIL_HOST", "smtp.example.com")

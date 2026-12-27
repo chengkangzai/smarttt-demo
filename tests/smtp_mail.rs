@@ -66,7 +66,7 @@ fn formatted(email: &laravel::mail::Email) -> String {
 async fn the_message_carries_every_address_the_subject_and_both_bodies(_app: Application) {
     let email = rendered(
         Message::new()
-            .from(("sender@example.com", "Smart TT"))
+            .from(("sender@example.com", "Ashween Travel"))
             .to("ada@example.com")
             .cc("grace@example.com")
             .bcc("hidden@example.com")
@@ -88,7 +88,7 @@ async fn the_message_carries_every_address_the_subject_and_both_bodies(_app: App
     );
 
     let text = formatted(&email);
-    assert!(text.contains("Smart TT"), "{text}");
+    assert!(text.contains("Ashween Travel"), "{text}");
     assert!(text.contains("To: ada@example.com"), "{text}");
     assert!(text.contains("Cc: grace@example.com"), "{text}");
     assert!(text.contains("Reply-To: help@example.com"), "{text}");

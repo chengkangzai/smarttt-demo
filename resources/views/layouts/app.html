@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+        {{ head() }}
+        <noscript>
+            <style>
+                div[data-panel] { display: block !important; }
+                nav[data-panel] { display: flex !important; }
+            </style>
+        </noscript>
+        {{ vite("resources/js/app.ts") }}
+    </head>
+    <body>
+        {% if demo_notice %}
+            <p class="bg-amber-100 px-4 py-2 text-center text-sm text-amber-900" role="note">{{ demo_notice }}</p>
+        {% endif %}
+        <div class="flex min-h-screen flex-col overscroll-none">
+            {% include "partials.header" %}
+
+            <div class="flex flex-1 md:flex-row">
+                <main class="w-full bg-white md:px-0">
+                    {% block content %}{% endblock %}
+                </main>
+            </div>
+
+            {% include "partials.footer" %}
+        </div>
+        {% block dialogs %}{% endblock %}
+    </body>
+</html>

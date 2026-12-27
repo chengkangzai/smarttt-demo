@@ -4,7 +4,7 @@ use crate::models::{Action, Area, User};
 
 pub struct AdminPolicy;
 
-/// Only verified users with a role open the panel.
+/// Only verified users with a role open the panel. Without `AGENCY_FEATURES` only a super admin has a role that counts.
 #[policy]
 impl AdminPolicy {
     pub fn view_panel(user: &User) -> bool {

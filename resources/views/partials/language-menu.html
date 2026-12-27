@@ -1,0 +1,6 @@
+{% macro links(locale) %}
+    {% for code, name in [("en", "English"), ("zh", "简体中文"), ("ms", "Bahasa Malaysia")] %}
+        <a class="{{ "bg-gray-600 " if locale == code }}mt-2 block rounded-lg bg-transparent px-4 py-2 text-sm text-gray-200 hover:bg-gray-600 hover:text-white focus:bg-gray-600 focus:text-white focus:outline-none md:mb-1"
+            href="/locale/{{ code }}">{{ name }}</a>
+    {% endfor %}
+{% endmacro %}

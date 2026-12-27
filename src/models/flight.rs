@@ -109,7 +109,8 @@ impl Flight {
     }
 }
 
-/// Who may do what with the flights comes from the permission table.
+/// Who may do what with the flights comes from the permission table. Without `AGENCY_FEATURES` the screens do not
+/// exist.
 pub struct FlightPolicy;
 
 #[policy]

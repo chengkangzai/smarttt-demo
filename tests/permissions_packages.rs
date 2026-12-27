@@ -52,7 +52,7 @@ async fn open_package() -> laravel::Result<Package> {
     Ok(package)
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn packages(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
     let open = open_package().await?;
@@ -154,7 +154,7 @@ async fn packages(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn prices_follow_the_packages_and_the_flights_of_a_package_follow_the_flights(
     app: Application,
 ) -> laravel::Result<()> {
@@ -214,7 +214,7 @@ async fn prices_follow_the_packages_and_the_flights_of_a_package_follow_the_flig
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn flights(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
     let flight = Flight::factory().create().await?;
@@ -295,6 +295,35 @@ async fn flights(app: Application) -> laravel::Result<()> {
         },
     )
     .await?;
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_the_screens_do_not_exist_even_for_a_super_admin(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    let package = Package::factory().create().await?;
+    let flight = Flight::factory().create().await?;
+
+    for response in [
+        app.halogen().index::<PackageResource>().acting_as(&admin).await,
+        app.halogen()
+            .show::<PackageResource>(package.id)
+            .acting_as(&admin)
+            .await,
+        app.halogen().create::<PackageResource>().acting_as(&admin).await,
+        app.halogen().index::<FlightResource>().acting_as(&admin).await,
+        app.halogen().show::<FlightResource>(flight.id).acting_as(&admin).await,
+        app.halogen().index::<PackagePriceResource>().acting_as(&admin).await,
+        app.halogen().index::<PackageFlightResource>().acting_as(&admin).await,
+    ] {
+        assert!(!opened(response));
+    }
+    app.halogen()
+        .call_action::<PackageResource, DeleteAction>(package.id, ())
+        .acting_as(&admin)
+        .await;
+    assert!(Package::find_or_fail(package.id).await?.deleted_at.is_none());
 
     Ok(())
 }

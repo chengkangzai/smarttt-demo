@@ -87,10 +87,129 @@ jobs:
               if: always()
               run: df -h / && du -sh target
 
+    visual:
+        name: Visual check
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        services:
+            mysql:
+                image: mysql:8.4
+                env:
+                    MYSQL_ROOT_PASSWORD: password
+                    MYSQL_DATABASE: smarttt
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd "mysqladmin ping -h 127.0.0.1 -ppassword"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 20
+        env:
+            CARGO_TERM_COLOR: always
+            CARGO_INCREMENTAL: 0
+            # Debug info for every test binary fills the runner's disk.
+            CARGO_PROFILE_DEV_DEBUG: 0
+            DB_CONNECTION: mysql
+            DATABASE_URL: mysql://root:password@127.0.0.1:3306/smarttt
+        steps:
+            - name: Pull the Playwright image in the background
+              run: nohup docker pull --quiet mcr.microsoft.com/playwright:v1.66.1-noble > /dev/null 2>&1 &
+
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+
+            - name: Build assets
+              run: npm ci && npm run build
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - uses: Swatinem/rust-cache@v2
+              with:
+                  cache-on-failure: true
+                  save-if: ${{ github.ref == 'refs/heads/main' }}
+
+            - name: Build the app
+              run: cargo build --locked
+
+            - name: Prepare the database for the visual check
+              env:
+                  APP_ENV: local
+                  APP_URL: http://127.0.0.1:8092
+              run: |
+                  export APP_KEY="base64:$(openssl rand -base64 32)"
+                  target/debug/smarttt-rust migrate
+                  target/debug/smarttt-rust content:import
+
+            - name: Start the app
+              env:
+                  APP_ENV: local
+                  APP_URL: http://127.0.0.1:8092
+                  SERVER_HOST: 0.0.0.0
+                  SERVER_PORT: '8092'
+              run: |
+                  export APP_KEY="base64:$(openssl rand -base64 32)"
+                  nohup target/debug/smarttt-rust > app.log 2>&1 &
+                  for _ in $(seq 1 60); do
+                      curl --silent --fail http://127.0.0.1:8092/up > /dev/null && exit 0
+                      sleep 2
+                  done
+                  cat app.log
+                  exit 1
+
+            - name: Compare with the saved screenshots
+              run: |
+                  docker run --rm --ipc=host --network host -v "$PWD":/work -w /work/tests/visual \
+                      mcr.microsoft.com/playwright:v1.66.1-noble \
+                      node visual.mjs compare http://127.0.0.1:8092
+
+            - name: Add the visual scores to the summary
+              if: always()
+              run: |
+                  if [ -f tests/visual/output/scores.md ]; then
+                      cat tests/visual/output/scores.md >> "$GITHUB_STEP_SUMMARY"
+                  fi
+
+            - name: Upload the visual check screenshots
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: visual-check
+                  path: tests/visual/output
+                  if-no-files-found: warn
+
+    deploy:
+        name: Deploy ${{ matrix.site }} to Laravel Cloud
+        needs: [checks, visual]
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        strategy:
+            # One site that cannot deploy must not hold the other back.
+            fail-fast: false
+            matrix:
+                include:
+                    - site: Ashween
+                      secret: LARAVEL_CLOUD_DEPLOY_HOOK
+                    - site: demo
+                      secret: LARAVEL_CLOUD_DEMO_DEPLOY_HOOK
+        env:
+            DEPLOY_HOOK: ${{ secrets[matrix.secret] }}
+        steps:
+            - name: Trigger the deploy hook
+              run: |
+                  if [ -z "$DEPLOY_HOOK" ]; then
+                      echo "::error::${{ matrix.secret }} is not set, so ${{ matrix.site }} was not deployed."
+                      exit 1
+                  fi
+                  curl --fail --silent --show-error --output /dev/null --request POST "$DEPLOY_HOOK"
+
     # Dependabot opens Rust and npm pull requests only for security fixes (see dependabot.yml).
     merge:
         name: Merge the security fix
-        needs: [checks]
+        needs: [checks, visual]
         if: >-
             github.event_name == 'pull_request'
             && github.actor == 'dependabot[bot]'
@@ -133,12 +252,12 @@ jobs:
             - name: Merge the commit that was tested
               run: gh pr merge "$PR" --merge --match-head-commit "$COMMIT"
 
-            - name: Start CI on main
+            - name: Start CI on main, which deploys it
               run: gh workflow run ci.yml --ref main
 
     report:
         name: Report a stuck security fix
-        needs: [checks, merge]
+        needs: [checks, visual, merge, deploy]
         if: >-
             failure()
             && (github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]')

@@ -20,10 +20,7 @@ async fn the_dashboard_counts_active_tours_all_tours_and_feedback_waiting_for_ap
         .widget_data::<Overview>()
         .await;
     let counts: Vec<_> = empty.stats.iter().map(|stat| stat.value.clone()).collect();
-    assert_eq!(
-        counts,
-        [json!(0), json!(0), json!(0), json!(0), json!(0), json!("RM 0")]
-    );
+    assert_eq!(counts, [json!(0), json!(0), json!(0)]);
 
     Tour::factory().count(2).create().await?;
     Tour::factory().inactive().create().await?;
@@ -40,22 +37,9 @@ async fn the_dashboard_counts_active_tours_all_tours_and_feedback_waiting_for_ap
         .widget_data::<Overview>()
         .await;
     let counts: Vec<_> = overview.stats.iter().map(|stat| stat.value.clone()).collect();
-    assert_eq!(
-        counts,
-        [json!(2), json!(3), json!(2), json!(0), json!(0), json!("RM 0")]
-    );
+    assert_eq!(counts, [json!(2), json!(3), json!(2)]);
     let labels: Vec<_> = overview.stats.iter().map(|stat| stat.label.as_str()).collect();
-    assert_eq!(
-        labels,
-        [
-            "Active tours",
-            "All tours",
-            "Feedback waiting for approval",
-            "Departures in the next 30 days",
-            "Bookings with a balance to pay",
-            "Received this month",
-        ]
-    );
+    assert_eq!(labels, ["Active tours", "All tours", "Feedback waiting for approval"]);
     Ok(())
 }
 
@@ -78,7 +62,6 @@ async fn each_stat_links_to_its_list(app: Application) -> laravel::Result<()> {
     let urls: Vec<String> = overview
         .stats
         .iter()
-        .take(3)
         .map(|stat| stat.url.clone().expect("a link"))
         .collect();
 

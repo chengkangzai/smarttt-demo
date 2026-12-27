@@ -1,0 +1,76 @@
+{% macro why(title, text, box, icon, symbol, pad="p-4") %}
+    <div class="flex flex-col rounded-xl {{ box }} pt-4 shadow-xl">
+        <div class="mx-4 flex h-12 w-12 items-center justify-center rounded-md {{ icon }} text-white">
+            <svg class="inline h-5 w-5" aria-hidden="true"><use href="/icons/sprite.svg#{{ symbol }}"></use></svg>
+        </div>
+        <div class="flex-1 {{ pad }}">
+            <h4 class="text-xl font-semibold">{{ title }}</h4>
+            <p class="my-2 text-gray-800">{{ text }}</p>
+        </div>
+    </div>
+{% endmacro %}
+<div class="p-4">
+    <div class="container mx-auto">
+        <h3 class="pb-10 text-center text-3xl font-extrabold">{{ __("Why book with us?") }}</h3>
+    </div>
+    <div class="container mx-auto grid gap-4 md:grid-cols-3">
+        {{ why(__("Best Price Guarantee"), __("We guarantee you the best price for your trip"), "bg-amber-200", "bg-red-500", "cil-beach-access", "px-4 py-2 md:py-4") }}
+        {{ why(__("Best Location"), __("We have the best location for your trip"), "bg-sky-300", "bg-blue-500", "cil-map") }}
+        {{ why(__("Trust & Safety"), __("payment is powered by stripe, recognise internationally"), "bg-lime-300", "bg-emerald-500", "cil-credit-card") }}
+    </div>
+</div>
+
+<div class="bg-gray-100">
+    <div class="container mx-auto p-6">
+        <div class="flex flex-wrap justify-between md:flex-row md:flex-nowrap">
+            <div class="mx-auto w-full border-b-2 p-5 md:border-none">
+                <div class="flex flex-col">
+                    <div class="flex items-center justify-center">
+                        <img src="/landscape_logo.png" alt="Site Logo" class="inline w-32">
+                    </div>
+                    <h3 class="py-4 text-center text-3xl font-bold">{{ setting.site_name }}</h3>
+                    <p class="text-center text-gray-800">{{ setting.company_phone }}</p>
+                    <p class="text-center text-gray-800">{{ setting.company_email }}</p>
+                    <p class="text-center text-gray-800">
+                        {% if setting.company_address %}
+                            {% for part in setting.company_address|split(",") %}{{ part }}{% if not loop.last %}, <br>{% endif %}{% endfor %}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            <div class="mx-8 hidden border md:flex"></div>
+            <div class="w-full grow border-b-2 p-5 md:border-none">
+                <h6 class="py-2 text-center text-2xl font-bold md:py-4">{{ __("Quick Links") }}</h6>
+                <div class="mx-auto flex flex-row justify-around gap-8 py-4 md:py-8">
+                    <div class="flex flex-col">
+                        <p class="text-2xl font-semibold">{{ __("Tours") }}</p>
+                        <a href="/">{{ __("Front Page") }}</a>
+                        <a href="/tours/search">{{ __("Search Tours") }}</a>
+                        {% if lucky_slug %}
+                            <a href="/tours/{{ lucky_slug|urlencode }}">{{ __("Feeling Lucky") }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% if setting.facebook_enable or setting.instagram_enable or setting.twitter_enable or setting.whatsapp_enable %}
+                <div class="hidden border md:mx-8 md:flex"></div>
+                <div class="mx-auto w-full p-5">
+                    <h6 class="py-4 text-center text-2xl font-bold">{{ __("Follow Us On") }}</h6>
+                    <div class="mx-auto flex flex-row justify-center gap-8 md:py-8">
+                        {% for network in ["facebook", "instagram", "twitter", "whatsapp"] %}
+                            {% if setting[network ~ "_enable"] %}
+                                <a href="{{ setting[network ~ "_link"] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ network|capitalize }}">
+                                    <svg class="h-8 w-8" aria-hidden="true"><use href="/icons/sprite.svg#cib-{{ network }}"></use></svg>
+                                </a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="border-t bg-gray-100">
+    <p class="p-2 text-center">&copy; {{ __("Power by SmartTT") }}</p>
+</div>

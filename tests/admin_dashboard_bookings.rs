@@ -53,7 +53,7 @@ fn stat<'a>(stats: &'a [(String, String)], label: &str) -> Option<&'a str> {
         .map(|(_, value)| value.as_str())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_manager_sees_the_balances_to_pay_and_the_money_received_this_month_in_malaysia(
     app: Application,
 ) -> laravel::Result<()> {
@@ -86,7 +86,7 @@ async fn a_manager_sees_the_balances_to_pay_and_the_money_received_this_month_in
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_sees_the_count_of_their_own_bookings_and_no_money(app: Application) -> laravel::Result<()> {
     let (me, other) = (
         User::factory().role(Role::Customer).create().await?,
@@ -106,6 +106,18 @@ async fn a_customer_sees_the_count_of_their_own_bookings_and_no_money(app: Appli
         stat(&seen, "Active tours").is_some(),
         "a customer still sees the active tours"
     );
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_the_dashboard_counts_nothing_of_bookings(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+
+    let seen = stats(&app, &admin).await;
+
+    let labels: Vec<_> = seen.iter().map(|(label, _)| label.as_str()).collect();
+    assert_eq!(labels, ["Active tours", "All tours", "Feedback waiting for approval"]);
 
     Ok(())
 }
