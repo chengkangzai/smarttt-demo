@@ -3,7 +3,7 @@
 A small public site for a travel agency, with an admin panel. It replaced the Laravel PHP app (SmartTT) behind
 https://ashween-travel.com and kept its look. CI compares each page with saved screenshots: at least 95% of pixels must match.
 
-**Stack:** Laravel Rust 0.5, MiniJinja views, Tailwind 4, a little plain TypeScript, MySQL 8.4, Halogen 0.6 for `/admin`.
+**Stack:** Laravel Rust 0.7, MiniJinja views, Tailwind 4, a little plain TypeScript, MySQL 8.4, Halogen 0.8 for `/admin`.
 Versions are pinned. Don't upgrade during the build.
 
 ## Pages
@@ -237,7 +237,7 @@ Every behaviour starts with a failing test: a red commit, then a green commit, b
 
 GitHub Actions runs every check on pull requests and `main`. A green `main` calls two Laravel Cloud deploy hooks, one for Ashween and one for the demo. Cloud's own push-to-deploy is off.
 
-Security fixes ship by themselves. Dependabot opens a pull request for a vulnerable Rust or npm package, CI merges it when the tests and the visual check pass, then runs again on `main` and deploys. If any of that fails, CI opens an issue assigned to the owner. `audit.yml` checks every package once a week in case Dependabot missed one.
+Security fixes ship by themselves. Dependabot opens a pull request for a vulnerable Rust or npm package, CI merges it when the tests and the visual check pass, then runs again on `main` and deploys. If any of that fails, CI opens an issue assigned to the owner. `audit.yml` checks every package once a week in case Dependabot missed one. It also reads the advisories that Laravel Rust and Halogen publish on their own repositories, which Dependabot may not know; those open an issue, and someone updates by hand.
 
 1. Data and import
 2. Public pages
