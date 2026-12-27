@@ -76,4 +76,4 @@ and Noto Sans SC (SIL Open Font Licence, in `resources/fonts`, used in the PDFs)
 
 ## Licence
 
-The code is MIT, see [`LICENSE.md`](LICENSE.md). The Ashween Travel name and logo belong to Ashween Travel and are not covered by it.
+The code is MIT, see [`LICENSE.md`](LICENSE.md). The Ashween Travel name belongs to Ashween Travel and is not covered by it.
