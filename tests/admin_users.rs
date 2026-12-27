@@ -1,3 +1,4 @@
+use app::admin::dashboard::AdminDashboard;
 use app::admin::resources::UserResource;
 use app::models::{Role, User};
 use halogen::action::{DeleteAction, RestoreAction};
@@ -21,7 +22,75 @@ async fn user_named(email: &str) -> laravel::Result<Option<User>> {
 }
 
 #[laravel::test]
-async fn users_are_in_the_search_for_whoever_may_list_it(app: Application) -> laravel::Result<()> {
+async fn without_the_switch_the_users_addresses_are_not_found_even_for_a_super_admin(
+    app: Application,
+) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    let other = User::factory().role(Role::Staff).create().await?;
+    let panel = app.halogen();
+
+    panel.index::<UserResource>().acting_as(&admin).await.assert_not_found();
+    panel
+        .create::<UserResource>()
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    panel
+        .show::<UserResource>(other.id)
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    panel
+        .edit::<UserResource>(other.id)
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    panel
+        .store_raw::<UserResource>(newcomer())
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    panel
+        .update_raw::<UserResource>(other.id, json!({"name": "Renamed"}))
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    panel
+        .call_action::<UserResource, DeleteAction>(other.id, ())
+        .acting_as(&admin)
+        .await
+        .assert_not_found();
+    assert!(user_named("mei@example.com").await?.is_none());
+    assert!(User::find_or_fail(other.id).await?.deleted_at.is_none());
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_users_is_not_in_the_menu_or_in_the_search(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    create!(User::factory().role(Role::Staff) { name: "Findable Person" }).await?;
+
+    let page = app
+        .halogen()
+        .page::<AdminDashboard>()
+        .acting_as(&admin)
+        .await
+        .assert_halogen();
+    let menu = serde_json::to_string(&page.prop("panel.navigation")).unwrap();
+    assert!(!menu.contains("Users") && !menu.contains("/admin/users"), "{menu}");
+
+    // With nothing else to search, the search itself may not exist.
+    let search = app.halogen::<User>().global_search("Findable").acting_as(&admin).await;
+    if search.status() != 404 {
+        search
+            .assert_global_search()
+            .assert_global_search_group_missing::<UserResource>();
+    }
+    Ok(())
+}
+
+#[laravel::test(app = app::testing::with_agency_features)]
+async fn with_the_switch_users_is_in_the_search_for_whoever_may_list_it(app: Application) -> laravel::Result<()> {
     let found = create!(User::factory().role(Role::Customer) { name: "Findable Person" }).await?;
 
     for (role, sees) in [
@@ -46,7 +115,7 @@ async fn users_are_in_the_search_for_whoever_may_list_it(app: Application) -> la
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_list_searches_by_name_and_email_and_filters_by_role(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let mei = create!(User::factory().role(Role::Staff) { name: "Mei Ling", email: "mei@example.com" }).await?;
@@ -89,7 +158,7 @@ async fn the_list_searches_by_name_and_email_and_filters_by_role(app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_user_made_here_is_verified_and_has_the_password_that_was_typed(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
 
@@ -106,7 +175,7 @@ async fn a_user_made_here_is_verified_and_has_the_password_that_was_typed(app: A
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_password_is_required_on_create_and_the_email_must_be_new(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     create!(User::factory() { email: "taken@example.com" }).await?;
@@ -128,7 +197,7 @@ async fn the_password_is_required_on_create_and_the_email_must_be_new(app: Appli
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn an_empty_password_on_edit_keeps_the_hash_and_a_typed_one_replaces_it(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let target = create!(User::factory().role(Role::Staff) { name: "Old Name", email: "old@example.com" }).await?;
@@ -158,7 +227,7 @@ async fn an_empty_password_on_edit_keeps_the_hash_and_a_typed_one_replaces_it(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_user_is_deleted_and_restored_not_removed(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let target = User::factory().role(Role::Staff).create().await?;
@@ -178,7 +247,7 @@ async fn a_user_is_deleted_and_restored_not_removed(app: Application) -> laravel
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_request_with_columns_the_form_does_not_have_cannot_set_them(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let target = create!(User::factory().role(Role::Staff) { email: "target@example.com" }).await?;
@@ -190,7 +259,7 @@ async fn a_request_with_columns_the_form_does_not_have_cannot_set_them(app: Appl
             json!({
                 "name": "Renamed", "email": "target@example.com", "role": "staff",
                 "email_verified_at": null, "deleted_at": "2020-01-01 00:00:00", "remember_token": "x",
-                "id": 99999,
+                "is_admin": true, "id": 99999,
             }),
         )
         .acting_as(&manager)

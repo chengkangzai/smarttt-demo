@@ -50,7 +50,7 @@ fn drain(seen: &Arc<Mutex<Vec<String>>>) -> Vec<String> {
     std::mem::take(&mut *seen.lock().unwrap())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_activity_page_runs_the_same_queries_for_one_entry_and_for_six(app: Application) -> laravel::Result<()> {
     let manager = somebody(Role::Manager).await?;
     let seen = counting();
@@ -84,7 +84,7 @@ async fn the_activity_page_runs_the_same_queries_for_one_entry_and_for_six(app: 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_records_history_runs_the_same_queries_for_one_entry_and_for_six(app: Application) -> laravel::Result<()> {
     let manager = somebody(Role::Manager).await?;
     let tour = Tour::factory().create().await?;

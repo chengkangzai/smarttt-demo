@@ -1,4 +1,4 @@
-//! The departure tables: their short fixed lists, their models, factories and relations.
+//! The tables of SPEC.md, "Packages and flights": their short fixed lists, their models, factories and relations.
 
 use app::models::{Airline, Airport, Flight, FlightClass, FlightType, Package, PackageFlight, PackagePrice, Tour};
 use laravel::model::create;
@@ -6,7 +6,7 @@ use laravel::testing::prelude::*;
 use laravel::time::civil;
 
 #[laravel::test]
-async fn the_tables_exist_and_hold_only_the_two_short_lists(_app: Application) -> laravel::Result<()> {
+async fn the_tables_exist_on_ashween_and_hold_only_the_two_short_lists(_app: Application) -> laravel::Result<()> {
     assert_eq!(Package::query().count().await?, 0);
     assert_eq!(PackagePrice::query().count().await?, 0);
     assert_eq!(Flight::query().count().await?, 0);

@@ -15,7 +15,7 @@ fn assert_no_hash(what: &str, text: &str, user: &User) {
     );
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn no_page_of_the_users_screen_shows_a_hash(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let target = User::factory().role(Role::Staff).create().await?;
@@ -44,7 +44,7 @@ async fn no_page_of_the_users_screen_shows_a_hash(app: Application) -> laravel::
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_refused_or_invalid_request_does_not_echo_a_hash(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let manager = User::factory().role(Role::Manager).create().await?;

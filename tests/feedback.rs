@@ -332,13 +332,15 @@ async fn errors_show_beside_the_field_and_the_typed_text_stays(app: Application)
 
     app.post("/feedback")
         .from("/")
-        .form([("name", "Mei <Ling>"), ("content", "")])
+        .form([("name", "Mei <Ling>"), ("content", "My careful words")])
+        .attach("images[]", Attachment::from_data(b"nope".to_vec(), "bad.png"))
         .follow_redirects()
         .await
         .assert_ok()
+        .assert_see("My careful words")
         .assert_see("Mei &lt;Ling&gt;")
-        .assert_see("aria-describedby=\"content-error\"")
-        .assert_see("id=\"content-error\"");
+        .assert_see("aria-describedby=\"images-error\"")
+        .assert_see("id=\"images-error\"");
 
     Ok(())
 }
@@ -403,8 +405,8 @@ async fn the_sixth_post_in_a_minute_gets_a_friendly_page(app: Application) -> la
         .form([("content", "Hello again")])
         .await
         .assert_status(429)
-        .assert_see_text("Please slow down")
-        .assert_see("Smart TT");
+        .assert_see("Please wait a minute")
+        .assert_see("Ashween Travel");
     assert_eq!(Feedback::query().get().await?.len(), 5);
 
     app.post("/feedback")
@@ -423,8 +425,8 @@ async fn the_sixth_post_in_a_minute_gets_a_friendly_page(app: Application) -> la
 }
 
 #[laravel::test]
-async fn only_approved_feedback_shows_with_its_name(app: Application) -> laravel::Result<()> {
-    create!(Feedback::factory().approved() {
+async fn approved_feedback_shows_as_cards_with_initials(app: Application) -> laravel::Result<()> {
+    let card = create!(Feedback::factory().approved() {
         name: "Mei Ling",
         content: "Lovely trip, great guide",
     })
@@ -435,9 +437,12 @@ async fn only_approved_feedback_shows_with_its_name(app: Application) -> laravel
     app.get("/")
         .await
         .assert_ok()
-        .assert_see("id=\"reviews\"")
+        .assert_see("id=\"feedbacks\"")
         .assert_see("Mei Ling")
         .assert_see("Lovely trip, great guide")
+        .assert_see(&format!("href=\"#feedback-{}\"", card.id))
+        .assert_see(&format!("id=\"feedback-{}\"", card.id))
+        .assert_see(">ML<")
         .assert_dont_see("ui-avatars")
         .assert_dont_see("Waiting Wendy")
         .assert_dont_see("Deleted Dan");
@@ -452,7 +457,7 @@ async fn nothing_is_shown_when_no_feedback_is_approved(app: Application) -> lara
     app.get("/")
         .await
         .assert_ok()
-        .assert_dont_see("id=\"reviews\"")
+        .assert_dont_see("id=\"feedbacks\"")
         .assert_dont_see("Waiting");
 
     Ok(())
@@ -496,6 +501,27 @@ async fn an_unnamed_card_says_anonymous_in_the_visitors_language(app: Applicatio
 }
 
 #[laravel::test]
+async fn the_pop_up_holds_the_text_and_every_image(app: Application) -> laravel::Result<()> {
+    let card = create!(Feedback::factory().approved() {
+        name: "Mei Ling",
+        content: "See the photos",
+        images: vec!["feedback/one.jpg".to_string(), "feedback/two.png".to_string()],
+    })
+    .await?;
+
+    let html = app.get("/").await.assert_ok().text();
+    let dialog = &html[html.find(&format!("id=\"feedback-{}\"", card.id)).expect("the pop-up")..];
+    assert!(
+        dialog.contains("feedback/one.jpg") && dialog.contains("feedback/two.png"),
+        "{dialog}"
+    );
+    assert!(dialog.contains("role=\"dialog\""));
+    assert!(dialog.contains("data-modal-close"));
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn feedback_goes_from_submitted_to_listed_to_gone(app: Application) -> laravel::Result<()> {
     storage::fake("public")?;
     let admin = User::factory().admin().create().await?;
@@ -518,7 +544,8 @@ async fn feedback_goes_from_submitted_to_listed_to_gone(app: Application) -> lar
         .await
         .assert_ok()
         .assert_see("Wonderful journey")
-        .assert_see("Siti");
+        .assert_see("Siti")
+        .assert_see("feedback/");
 
     panel
         .call_action::<FeedbackResource, Unapprove>(id, ())

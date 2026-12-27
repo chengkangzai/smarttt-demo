@@ -10,17 +10,13 @@ async fn the_language_is_remembered_for_the_next_page(app: Application) {
         .with_cookies_from(&switched)
         .await
         .assert_ok()
-        .assert_see_text("已经知道想去哪里？")
-        .assert_dont_see_text("Know where you want to go?");
+        .assert_see_text("关键词")
+        .assert_dont_see_text("Keyword");
 }
 
 #[laravel::test]
-async fn each_language_shows_its_own_wording(app: Application) {
-    for (locale, keyword) in [
-        ("ms", "Sudah tahu hendak ke mana?"),
-        ("zh", "已经知道想去哪里？"),
-        ("en", "Know where you want to go?"),
-    ] {
+async fn each_language_shows_the_old_wording(app: Application) {
+    for (locale, keyword) in [("ms", "Kata kunci"), ("zh", "关键词"), ("en", "Keyword")] {
         let switched = app.get(format!("/locale/{locale}")).await;
 
         app.get("/")
@@ -40,7 +36,7 @@ async fn the_choice_also_applies_to_tour_and_search_pages(app: Application) {
         .with_cookies_from(&switched)
         .await
         .assert_ok()
-        .assert_see_text("Cari lawatan");
+        .assert_see_text("Kata kunci");
 }
 
 #[laravel::test]
@@ -53,7 +49,7 @@ async fn an_unsupported_language_is_not_found(app: Application) {
         .with_cookies_from(&attempt)
         .await
         .assert_ok()
-        .assert_see_text("Know where you want to go?");
+        .assert_see_text("Keyword");
 }
 
 #[laravel::test]
@@ -80,10 +76,7 @@ async fn the_default_language_comes_from_the_settings(app: Application) -> larav
         .create()
         .await?;
 
-    app.get("/")
-        .await
-        .assert_ok()
-        .assert_see_text("Sudah tahu hendak ke mana?");
+    app.get("/").await.assert_ok().assert_see_text("Kata kunci");
 
     Ok(())
 }

@@ -31,6 +31,7 @@ fn race_url() -> String {
 
 fn real_connections() -> Application {
     app::testing::without_refresh()
+        .with_env("AGENCY_FEATURES", "true")
         .with_env("DATABASE_URL", race_url())
         .create()
 }

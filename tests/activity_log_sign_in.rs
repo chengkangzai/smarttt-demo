@@ -16,7 +16,7 @@ async fn entries_by(user: &User, event: &str) -> laravel::Result<Vec<Value>> {
         .collect())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn signing_in_to_the_panel_is_logged_with_the_address(app: Application) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
 
@@ -32,7 +32,7 @@ async fn signing_in_to_the_panel_is_logged_with_the_address(app: Application) ->
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_failed_sign_in_is_not_logged_as_one(app: Application) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
 
@@ -111,7 +111,7 @@ async fn the_demo_keeps_no_visitors_ip_address(app: Application) -> laravel::Res
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn being_refused_a_page_is_logged_under_the_person_who_asked(app: Application) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
 
@@ -119,6 +119,20 @@ async fn being_refused_a_page_is_logged_under_the_person_who_asked(app: Applicat
 
     let entries = entries_by(&staff, "authorization_denied").await?;
     assert_eq!(entries.len(), 1, "{entries:#?}");
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn ashween_logs_no_sign_in(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+
+    app.post("/admin/login")
+        .json(json!({ "email": admin.email, "password": "password" }))
+        .await
+        .assert_redirect_to("/admin");
+
+    assert!(ActivityEntry::query().get().await?.is_empty());
 
     Ok(())
 }

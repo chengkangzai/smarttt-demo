@@ -41,7 +41,7 @@ fn at(utc: &str) -> Timestamp {
     utc.parse().unwrap()
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_manager_creates_a_package_with_prices_and_flights_in_order(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -87,7 +87,7 @@ async fn a_manager_creates_a_package_with_prices_and_flights_in_order(app: Appli
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn money_is_read_as_typed_and_refused_with_a_reason(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -136,7 +136,7 @@ async fn money_is_read_as_typed_and_refused_with_a_reason(app: Application) -> l
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_package_has_at_least_one_price(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -159,7 +159,7 @@ async fn a_package_has_at_least_one_price(app: Application) -> laravel::Result<(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn an_unchanged_price_stays_the_same_row_and_a_removed_one_goes(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -213,7 +213,7 @@ async fn an_unchanged_price_stays_the_same_row_and_a_removed_one_goes(app: Appli
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn flights_are_reordered_removed_and_never_picked_twice(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -284,7 +284,7 @@ async fn flights_are_reordered_removed_and_never_picked_twice(app: Application) 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_new_package_cannot_leave_in_the_past_but_an_old_one_can_be_edited(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let tour = Tour::factory().create().await?;
@@ -317,7 +317,7 @@ async fn a_new_package_cannot_leave_in_the_past_but_an_old_one_can_be_edited(app
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_new_package_starts_with_three_price_rows_and_offers_the_usual_names(
     app: Application,
 ) -> laravel::Result<()> {

@@ -54,7 +54,7 @@ async fn queries_of_request(app: &Application, user: &User, request: laravel::te
     *seen.lock().unwrap()
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_bookings_list_runs_the_same_queries_for_one_booking_and_for_six(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -97,7 +97,7 @@ async fn the_bookings_list_runs_the_same_queries_for_one_booking_and_for_six(app
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_page_runs_the_same_queries_for_one_guest_and_for_six(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let mut counts = Vec::new();

@@ -70,7 +70,7 @@ async fn booking() -> laravel::Result<Booking> {
 
 const NUMBERS: [&str; 3] = ["4242424242424242", "4242 4242 4242 4242", "4242-4242-4242-4242"];
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_refused_card_is_not_written_to_the_log(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;
@@ -144,7 +144,7 @@ fn field_names(value: &serde_json::Value, found: &mut Vec<String>) {
     }
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn no_form_of_bookings_or_payments_asks_for_a_card_but_its_last_four(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = booking().await?;

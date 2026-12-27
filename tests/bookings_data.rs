@@ -1,11 +1,11 @@
-//! The booking tables: their models, factories and relations, and the money sums.
+//! The tables of SPEC.md, "Bookings and payments": their models, factories and relations, and the money sums.
 
 use app::models::{Booking, BookingGuest, Money, Package, PackagePrice, Payment, PaymentKind, PaymentMethod, User};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn the_tables_exist_and_start_empty(_app: Application) -> laravel::Result<()> {
+async fn the_tables_exist_on_ashween_and_stay_empty(_app: Application) -> laravel::Result<()> {
     assert_eq!(Booking::query().count().await?, 0);
     assert_eq!(BookingGuest::query().count().await?, 0);
     assert_eq!(Payment::query().count().await?, 0);

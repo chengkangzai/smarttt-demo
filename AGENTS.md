@@ -1,7 +1,9 @@
-# Smart TT
+# Smart TT and Ashween Travel
 
-A made-up travel agency on Laravel for Rust: server-rendered MiniJinja views, plain CSS and TypeScript built with Vite, MySQL and a Halogen admin panel.
-It is a learning project and a demo.
+One code base for two travel sites on Laravel for Rust: server-rendered MiniJinja views, Tailwind 4 and TypeScript built with Vite, MySQL and a Halogen admin panel.
+Ashween Travel is a real agency's live site. Smart TT is a made-up agency and a public demo. Every merge to `main` deploys both.
+
+**This repository is public.** Never commit Ashween's tours, photos, PDFs, contact details or customers' feedback, nor any secret.
 **Read `SPEC.md` first.** It describes what the app does. There is no React or Inertia in the public site.
 
 ## Documentation
@@ -18,8 +20,8 @@ Read the shipped docs for the exact installed versions. Never guess an API.
 - `src/routes/web.rs`, `src/http/handlers/`, `src/models/`, `src/config/`.
 - `resources/views/`: pages. `resources/css/app.css`, `resources/js/app.ts`: assets.
 - `database/migrations/`, `database/demo/`: schema, and the demo's sample content with its photos and itineraries.
-- `src/demo/`: demo mode (`DEMO_MODE`): sign-in, limits, notices, reset and the sample-content import.
-- `tests/`: feature tests (`#[laravel::test]`).
+- `src/demo/`: demo mode (`DEMO_MODE`): sign-in, limits, notices and reset. `src/http/look.rs` picks the demo's templates or Ashween's.
+- `tests/`: feature tests (`#[laravel::test]`). `tests/visual/`: screenshot comparison of Ashween's look with the sample content.
 
 ## Commands
 

@@ -6,7 +6,7 @@ use laravel::prelude::*;
 use laravel::time::Timestamp;
 
 use crate::config::Features;
-use crate::demo::content::{
+use crate::console::content_import::{
     import_bookings, import_feedback, import_highlights, import_packages, import_settings, import_tours, read_export,
     upload_files,
 };

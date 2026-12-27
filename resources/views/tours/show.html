@@ -1,88 +1,102 @@
-{% extends "layout" %}
+{% extends "layouts.app" %}
 
 {% block content %}
-    <div class="band">
-        <div class="wrap tour">
-            <div class="tour-main">
-                <h1 class="display display-mid">{{ tour.name }}</h1>
-                <dl class="facts">
-                    <div><dt>{{ __("Country") }}</dt><dd>{{ tour.countries|join(", ") }}</dd></div>
-                    <div><dt>{{ __("Length") }}</dt><dd>{{ trans_choice(tour.days, ":count day", ":count days") }}</dd></div>
-                    <div><dt>{{ __("Stay") }}</dt><dd>{{ trans_choice(tour.nights, ":count night", ":count nights") }}</dd></div>
-                    <div><dt>{{ __("Tour code") }}</dt><dd>{{ tour.tour_code }}</dd></div>
-                </dl>
-                <p class="actions">
-                    <a href="#enquiry" data-modal-open="enquiry" aria-haspopup="dialog" aria-expanded="false" class="btn">{{ __("Ask about this tour") }}</a>
-                    {% if itinerary_url %}<a href="{{ itinerary_url }}" target="_blank" rel="noopener" class="btn btn-line">{{ __("Download the itinerary (PDF)") }}</a>{% endif %}
-                </p>
+    <div class="grid min-h-[50vh] w-full place-items-center bg-cover bg-center bg-no-repeat opacity-90 md:min-h-[60vh] md:py-40"
+        {% if thumbnail_url %}style="background-image: url('{{ thumbnail_url }}');"{% endif %}>
+    </div>
+    <div class="container mx-auto flex flex-wrap">
+        <div class="mt-4 flex h-fit grow justify-evenly gap-8 px-8 py-2 text-center md:justify-start md:px-0">
+            <a href="#detail" class="my-auto font-medium hover:text-gray-500 md:text-xl">{{ __("Details") }}</a>
+            <a href="#itinerary" class="my-auto font-medium hover:text-gray-500 md:text-xl">{{ __("Itinerary") }}</a>
+        </div>
+        <div class="z-10 mx-auto flex w-full flex-col justify-center gap-2 rounded-xl border bg-white py-2 shadow-xl md:-mt-10 md:w-max md:py-4 md:px-4">
+            <div class="mx-auto flex flex-col justify-center py-2">
+                <a href="#enquiry" data-modal-open="enquiry" aria-haspopup="dialog" aria-expanded="false"
+                    class="block rounded-xl bg-green-500 px-8 py-2 font-bold">{{ __("Enquiry Now!") }}</a>
             </div>
-            {% if thumbnail_url %}
-                <div class="photo"><img src="{{ thumbnail_url }}" alt="{{ __("Photo of :name", name=tour.name) }}" width="1024" height="683"></div>
-            {% else %}
-                <div class="photo photo-empty"></div>
+        </div>
+    </div>
+    <div id="detail" class="container mx-auto px-4 md:px-2 md:pt-10">
+        <a href="#detail" class="text-center text-2xl font-bold leading-relaxed md:text-4xl md:leading-10 md:underline md:underline-offset-8">
+            # {{ tour.name }}
+        </a>
+        <div class="my-4">
+            {% for country in tour.countries %}
+                <p class="inline-block w-fit rounded-xl bg-sky-100 px-2 py-1 text-sm">{{ country }}</p>
+            {% endfor %}
+        </div>
+        <div class="grid w-full gap-4 md:w-2/3 md:grid-cols-3">
+            {% for label, value, symbol, color in [
+                (__("Days"), tour.days, "cil-sun", "bg-amber-500"),
+                (__("Nights"), tour.nights, "cil-moon", "bg-black"),
+                (__("Tour Code"), tour.tour_code, "cil-barcode", "bg-purple-500"),
+            ] %}
+                <div class="z-10 flex w-full flex-row rounded-xl bg-white shadow-xl hover:bg-gray-100">
+                    <div class="mx-4 my-auto flex h-12 w-12 items-center justify-center rounded-md {{ color }} text-white">
+                        <svg class="inline h-5 w-5" aria-hidden="true"><use href="/icons/sprite.svg#{{ symbol }}"></use></svg>
+                    </div>
+                    <div class="my-auto flex-1 p-4">
+                        <h4 class="text-xl font-semibold">{{ label }}</h4>
+                        <p class="text-gray-800">{{ value }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div>
+            <h3 class="px-2 pt-4 text-3xl font-bold">{{ __("Highlight") }}</h3>
+            <div class="container mx-auto px-4 pb-4">
+                <div class="w-full text-lg leading-loose md:w-2/3">
+                    {% for highlight in highlights %}
+                        <details name="highlights" class="group mb-4 rounded-xl p-4 shadow-xl transition-all duration-200 hover:bg-gray-100">
+                            <summary class="flex w-full cursor-pointer list-none items-center justify-between rounded py-3 font-bold">
+                                <span class="text-xl">{{ highlight.place }}</span>
+                                <svg class="h-5 w-5 transform transition-transform duration-300 group-open:rotate-180" aria-hidden="true"><use href="/icons/sprite.svg#chevron-accordion"></use></svg>
+                            </summary>
+                            <div class="mt-2 text-gray-700">{{ highlight.description }}</div>
+                        </details>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto" id="itinerary">
+        <h3 class="px-2 pt-4 text-3xl font-bold">{{ __("Itinerary") }}</h3>
+        <div class="my-2 w-full text-lg leading-loose md:w-2/3">
+            {% if itinerary_url %}
+                <a href="{{ itinerary_url }}" target="_blank" rel="noopener"
+                    class="rounded-xl bg-green-600 px-4 py-2 text-white ring-2 ring-inset ring-offset-2 hover:bg-green-700">
+                    {{ __("Download Itinerary") }}
+                </a>
             {% endif %}
         </div>
     </div>
-    <div class="wrap departures">
-        <h2 class="title">{{ __("Departures") }}</h2>
-        {% if departures %}
-            <ul class="departure-list">
-                {% for departure in departures %}
-                    <li class="departure" data-package="{{ departure.package_id }}">
-                        <div class="departure-main">
-                            <h3 class="departure-dates">{{ departure.out }} – {{ departure.back }}</h3>
-                            {% if departure.book_url %}
-                                <p class="departure-book"><a class="btn btn-yellow" href="{{ departure.book_url }}">{{ __("Book") }}</a></p>
-                            {% endif %}
-                        </div>
-                        <dl class="fares">
-                            {% for price in departure.prices %}
-                                {% if price.sold_out %}
-                                    <div class="fare-sold-out"><dt>{{ price.name }}</dt><dd>{{ __("Sold out") }}</dd></div>
-                                {% else %}
-                                    <div><dt>{{ price.name }}</dt><dd>{{ price.amount }}</dd></div>
-                                {% endif %}
-                            {% endfor %}
-                        </dl>
-                        {% if departure.flights %}
-                            <ul class="flights">
-                                {% for flight in departure.flights %}<li>{{ flight }}</li>{% endfor %}
-                            </ul>
-                        {% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="no-departures">{{ __("No departures are open for this tour right now. Use Ask about this tour and we will tell you when the next one is planned.") }}</p>
-        {% endif %}
-    </div>
-    {% if highlights %}
-        <div class="wrap route">
-            <h2 class="title">{{ __("Highlights") }}</h2>
-            <ol class="highlights">
-                {% for highlight in highlights %}
-                    <li>
-                        <h3>{{ highlight.place }}</h3>
-                        <p>{{ highlight.description }}</p>
-                    </li>
-                {% endfor %}
-            </ol>
-        </div>
-    {% endif %}
 {% endblock %}
 
 {% block dialogs %}
-    <div id="enquiry" data-modal class="dialog" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
-        <div data-modal-backdrop class="dialog-back"></div>
-        <div class="dialog-box">
-            <h2 id="enquiry-title">{{ __("Thank you for your interest in our tours!") }}</h2>
-            <p>{{ __("Send us a message on any of these and we will reply as soon as we can.") }}</p>
-            <ul class="dialog-links">
-                {% for network, name in [("facebook", "Facebook"), ("instagram", "Instagram"), ("whatsapp", "WhatsApp"), ("twitter", "Twitter")] %}
-                    {% if setting[network ~ "_enable"] %}<li><a class="btn" href="{{ setting[network ~ "_link"] }}">{{ name }}</a></li>{% endif %}
-                {% endfor %}
-            </ul>
-            <a href="#" data-modal-close class="btn btn-line">{{ __("Close") }}</a>
+    <div id="enquiry" data-modal class="group/modal fixed inset-0 z-50 hidden overflow-y-auto data-[open]:block target:block" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+        <div class="flex min-h-screen items-center justify-center px-4 pt-4 pb-10 text-center sm:mx-auto sm:max-w-lg sm:p-0">
+            <div data-modal-backdrop class="fixed inset-0"><div class="pointer-events-none absolute inset-0 bg-gray-500 opacity-75"></div></div>
+            <div class="relative inline-block w-full transform overflow-hidden rounded-lg bg-white text-left align-bottom shadow-xl transition-all sm:my-8 sm:w-full sm:align-middle">
+                <div class="block h-full w-full space-y-4 bg-white py-4">
+                    <h2 id="enquiry-title" class="px-5 text-2xl font-bold">{{ __("Thank you for your interest in our tours!") }}</h2>
+                    <div class="px-5">
+                        <p class="text-gray-600">{{ __("Please contact us with social medias below and we will get back to you as soon as possible.") }}</p>
+                        <div class="mt-4 flex flex-col justify-center space-y-2">
+                            {% for network, name, color in [("facebook", "Facebook", "bg-[#1877F2]"), ("twitter", "Twitter", "bg-[#1DA1F2]"), ("whatsapp", "WhatsApp", "bg-[#25D366]"), ("instagram", "Instagram", "bg-[#E4405F]")] %}
+                                {% if setting[network ~ "_enable"] %}
+                                    <a href="{{ setting[network ~ "_link"] }}" class="inline-flex items-center space-x-2 rounded {{ color }} px-4 py-2 font-semibold text-white">
+                                        <svg class="h-5 w-5 fill-current" aria-hidden="true"><use href="/icons/sprite.svg#cib-{{ network }}"></use></svg>
+                                        <span>{{ __(name) }}</span>
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <a href="#" data-modal-close class="mt-4 inline-block rounded px-4 py-2 text-sm text-gray-600 hover:bg-gray-200">&times; {{ __("Close") }}</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 {% endblock %}

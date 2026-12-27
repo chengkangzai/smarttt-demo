@@ -166,12 +166,14 @@ impl halogen::ResourceHooks for TourResource {
     }
 
     /// A tour whose packages are not all in the trash stays, since its departures are on sale. The screen still offers
-    /// Delete, so that a click says to make the tour inactive instead.
+    /// Delete, so that a click says to make the tour inactive instead. Without `AGENCY_FEATURES` there are no packages,
+    /// and no query asks.
     async fn before_delete(tour: &Tour, _user: &User) -> laravel::Result<()> {
-        if Package::query()
-            .filter(Package::tour_id.eq(tour.id) & Package::deleted_at.is_null())
-            .exists()
-            .await?
+        if Features::agency()
+            && Package::query()
+                .filter(Package::tour_id.eq(tour.id) & Package::deleted_at.is_null())
+                .exists()
+                .await?
         {
             return Err(laravel::abort_with(
                 409,

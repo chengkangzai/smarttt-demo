@@ -28,7 +28,8 @@ pub struct User {
 
 impl User {
     /// Whether this user may do `action` in `area`. A user opens the panel only with a role, a verified email
-    /// address and an account that is not deleted.
+    /// address and an account that is not deleted. Without `AGENCY_FEATURES` that role is super admin, and the
+    /// Users, Packages and Flights screens do not exist.
     pub fn may(&self, area: Area, action: Action) -> bool {
         let Some(role) = self.role else {
             return false;
@@ -37,11 +38,20 @@ impl User {
             return false;
         }
 
-        role.may(area, action)
+        if Features::agency() {
+            role.may(area, action)
+        } else {
+            role == Role::SuperAdmin
+                && !matches!(
+                    area,
+                    Area::Users | Area::Packages | Area::Flights | Area::Bookings | Area::Payments | Area::Activity
+                )
+        }
     }
 }
 
-/// Who works with the users comes from the permission table. A manager may not touch a super admin or give the role, and nobody deletes
+/// Who works with the users comes from the permission table. Without `AGENCY_FEATURES` the screen does not exist,
+/// so every address of it is a 404. A manager may not touch a super admin or give the role, and nobody deletes
 /// themselves, so that one super admin always remains.
 pub struct UserPolicy;
 
@@ -90,9 +100,12 @@ fn screen(user: &User, action: Action) -> Access {
     screen_of(user, Area::Users, action, "users")
 }
 
-/// What a policy answers for a screen: what the permission table says of the user's role for `area`.
+/// What a policy answers for a screen that exists only with `AGENCY_FEATURES`: a 404 without it, else what the
+/// permission table says of the user's role for `area`.
 pub fn screen_of(user: &User, area: Area, action: Action, what: &str) -> Access {
-    if user.may(area, action) {
+    if !Features::agency() {
+        Access::deny_as_not_found()
+    } else if user.may(area, action) {
         Access::allow()
     } else {
         Access::deny(format!("You may not do this with {what}."))

@@ -2,6 +2,7 @@
 # Every check CI runs, in the same order. CI calls this file one step at a time, so add new checks here.
 # usage: bin/check          all steps
 #        bin/check <step>…  only these
+#        bin/check audit    known vulnerabilities; weekly in CI, not in "all steps", as it can fail without a code change
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,6 +11,13 @@ frontend() { npm run check; }
 assets() { npm run build; }
 format() { cargo fmt --check; }
 lint() { cargo clippy --all-targets --locked -- -D warnings; }
+
+audit() {
+    local failed=0
+    cargo audit || failed=1
+    npm audit --package-lock-only --audit-level=high || failed=1
+    return "$failed"
+}
 
 # Runs as in CI, where there is no `.env`: only the database address is taken from it.
 tests() (
@@ -29,7 +37,7 @@ steps=("$@")
 
 for step in "${steps[@]}"; do
     case "$step" in
-        types | frontend | assets | format | lint | tests) ;;
+        types | frontend | assets | format | lint | tests | audit) ;;
         *) echo "bin/check: no step named '$step'" >&2 && exit 2 ;;
     esac
     echo "▸ $step"

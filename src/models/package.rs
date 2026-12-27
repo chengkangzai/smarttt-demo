@@ -103,7 +103,8 @@ impl Package {
     }
 }
 
-/// Who may do what with the packages comes from the permission table. A package that has left, or is inactive, is still edited or deleted like any other; the public never sees it.
+/// Who may do what with the packages comes from the permission table. Without `AGENCY_FEATURES` the screens do not
+/// exist. A package that has left, or is inactive, is still edited or deleted like any other; the public never sees it.
 pub struct PackagePolicy;
 
 #[policy]

@@ -1,11 +1,13 @@
-{% extends "layout" %}
+{% extends layout %}
 
 {% block content %}
-<div class="band">
-    <div class="wrap slow">
-        <h1 class="display display-mid">{{ __("Please slow down") }}</h1>
-        <p class="lead">{{ __("You have sent a few things in a short time. Please wait a minute and try again.") }}</p>
-        <p><a href="/" class="btn">{{ __("Back to home") }}</a></p>
+    {% if demo %}
+        {% include "smarttt.errors.429" %}
+    {% else %}
+    <div class="mx-auto max-w-screen-sm px-4 py-20 text-center">
+        <h1 class="mb-4 text-3xl font-bold">{{ __("Please slow down") }}</h1>
+        <p class="mb-6 text-gray-600">{{ __("You have sent a few things in a short time. Please wait a minute and try again.") }}</p>
+        <a href="/" class="rounded bg-blue-500 px-4 py-2 font-bold text-white hover:bg-blue-700">{{ __("Back to home") }}</a>
     </div>
-</div>
+    {% endif %}
 {% endblock %}

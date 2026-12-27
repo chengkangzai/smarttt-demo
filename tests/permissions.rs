@@ -1,4 +1,4 @@
-//! The permission table of SPEC.md, "Roles", walked one cell at a time: each role, each area, by a direct
+//! The permission table of SPEC.md, "Users and roles", walked one cell at a time: each role, each area, by a direct
 //! request. A request that a role may not make is made all the same, because a hidden button protects nothing.
 //!
 //! Each list of four answers is for Super Admin, Manager, Staff and Customer, in that order.
@@ -63,7 +63,7 @@ fn labels(response: TestResponse) -> Vec<String> {
         .collect()
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn tours_and_highlights(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
     let tour = Tour::factory().create().await?;
@@ -183,7 +183,7 @@ async fn tours_and_highlights(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn feedback(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
     let entry = Feedback::factory().create().await?;
@@ -316,7 +316,7 @@ fn new_user(role: Role, by: &User) -> serde_json::Value {
     })
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn users(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
     let staff = User::factory().role(Role::Staff).create().await?;
@@ -510,7 +510,7 @@ async fn users(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn site_settings_and_the_profile(app: Application) -> laravel::Result<()> {
     let panel = || app.halogen();
 
@@ -545,7 +545,7 @@ async fn site_settings_and_the_profile(app: Application) -> laravel::Result<()> 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_dashboard_counts_all_for_staff_and_active_tours_for_a_customer(app: Application) -> laravel::Result<()> {
     Tour::factory().count(2).create().await?;
     Tour::factory().inactive().create().await?;
@@ -589,7 +589,7 @@ async fn the_dashboard_counts_all_for_staff_and_active_tours_for_a_customer(app:
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn each_role_sees_its_own_menu_and_nothing_else(app: Application) -> laravel::Result<()> {
     let expected = [
         (

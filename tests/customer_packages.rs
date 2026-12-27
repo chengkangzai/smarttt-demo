@@ -62,7 +62,7 @@ async fn packages(app: &Application) -> laravel::Result<Packages> {
     })
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_list_of_a_customer_holds_the_open_departures_alone(app: Application) -> laravel::Result<()> {
     let packages = packages(&app).await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -87,7 +87,7 @@ async fn the_list_of_a_customer_holds_the_open_departures_alone(app: Application
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_search_or_a_filter_does_not_bring_back_what_a_customer_may_not_see(app: Application) -> laravel::Result<()> {
     let packages = packages(&app).await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -118,7 +118,7 @@ async fn a_search_or_a_filter_does_not_bring_back_what_a_customer_may_not_see(ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_who_guesses_an_id_finds_nothing_hidden(app: Application) -> laravel::Result<()> {
     let packages = packages(&app).await?;
     let customer = User::factory().role(Role::Customer).create().await?;
@@ -155,7 +155,7 @@ async fn a_customer_who_guesses_an_id_finds_nothing_hidden(app: Application) -> 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn an_inactive_price_is_never_shown_to_a_customer_but_staff_see_it(app: Application) -> laravel::Result<()> {
     let packages = packages(&app).await?;
     let hidden = create!(PackagePrice::factory().inactive() {
@@ -227,7 +227,7 @@ async fn an_inactive_price_is_never_shown_to_a_customer_but_staff_see_it(app: Ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customer_reads_the_flights_of_a_package_on_its_page_and_nowhere_else(
     app: Application,
 ) -> laravel::Result<()> {

@@ -4,7 +4,7 @@ use laravel::testing::prelude::*;
 #[laravel::test]
 async fn the_home_page_is_titled_with_the_site_name(app: Application) -> laravel::Result<()> {
     Setting::factory()
-        .state(|setting, _| setting.site_name("Smart TT"))
+        .state(|setting, _| setting.site_name("Ashween Travel"))
         .create()
         .await?;
 
@@ -12,13 +12,13 @@ async fn the_home_page_is_titled_with_the_site_name(app: Application) -> laravel
         .await
         .assert_ok()
         .assert_head()
-        .title("Smart TT")
-        .meta("og:title", "Smart TT")
-        .meta("og:site_name", "Smart TT")
+        .title("Ashween Travel")
+        .meta("og:title", "Ashween Travel")
+        .meta("og:site_name", "Ashween Travel")
         .meta("og:type", "website")
         .meta("og:locale", "en")
         .meta("twitter:card", "summary")
-        .meta("twitter:title", "Smart TT")
+        .meta("twitter:title", "Ashween Travel")
         .has("canonical");
 
     Ok(())

@@ -4,6 +4,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Icon, OgType, TwitterCard};
 
 use crate::admin;
+use crate::config::Features;
 use crate::demo::auto_reset::reset_when_due;
 use crate::http::middleware::share_site;
 use crate::mail::{Smtp, SmtpTransport};
@@ -28,6 +29,17 @@ pub fn configure() -> ApplicationBuilder {
                     smtp: app.config().section::<Smtp>().clone(),
                 })
             });
+        })
+        .booted(async |app| {
+            let features = app.config().section::<Features>();
+            if features.demo && !features.agency {
+                return Err(laravel::Error::msg(
+                    "DEMO_MODE needs AGENCY_FEATURES: the demo signs visitors in with roles, and roles exist only when \
+                     AGENCY_FEATURES is on. Set AGENCY_FEATURES=true, or turn DEMO_MODE off.",
+                ));
+            }
+
+            Ok(())
         })
         .with_auth(|auth, _| {
             auth.session::<ActiveUsers>();

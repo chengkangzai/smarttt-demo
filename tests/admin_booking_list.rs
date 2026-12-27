@@ -68,7 +68,7 @@ async fn manager() -> laravel::Result<User> {
     User::factory().role(Role::Manager).create().await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_columns_follow_the_spec(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     bookings().await?;
@@ -103,7 +103,7 @@ async fn the_columns_follow_the_spec(app: Application) -> laravel::Result<()> {
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_search_finds_a_contact_a_guest_and_a_number(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let made = bookings().await?;
@@ -140,7 +140,7 @@ async fn a_search_finds_a_contact_a_guest_and_a_number(app: Application) -> lara
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_filters_keep_the_bookings_of_a_tour_a_state_departure_dates_and_the_deleted(
     app: Application,
 ) -> laravel::Result<()> {

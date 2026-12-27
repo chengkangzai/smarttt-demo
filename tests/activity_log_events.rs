@@ -45,7 +45,7 @@ async fn assert_deleted_then_restored(resource: &str, key: u64, restore: &str, b
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_a_tour_is_logged(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let tour = Tour::factory().create().await?;
@@ -65,7 +65,7 @@ async fn deleting_and_restoring_a_tour_is_logged(app: Application) -> laravel::R
     assert_deleted_then_restored("tours", tour.id, "restore", &manager).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_a_package_is_logged(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let package = Package::factory().create().await?;
@@ -85,7 +85,7 @@ async fn deleting_and_restoring_a_package_is_logged(app: Application) -> laravel
     assert_deleted_then_restored("packages", package.id, "restore", &manager).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_a_flight_is_logged(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let flight = Flight::factory().create().await?;
@@ -105,7 +105,7 @@ async fn deleting_and_restoring_a_flight_is_logged(app: Application) -> laravel:
     assert_deleted_then_restored("flights", flight.id, "restore", &manager).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_a_booking_is_logged(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let booking = Booking::factory().create().await?;
@@ -125,7 +125,7 @@ async fn deleting_and_restoring_a_booking_is_logged(app: Application) -> laravel
     assert_deleted_then_restored("bookings", booking.id, "restore-booking", &manager).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_feedback_is_logged(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let feedback = Feedback::factory().create().await?;
@@ -145,7 +145,7 @@ async fn deleting_and_restoring_feedback_is_logged(app: Application) -> laravel:
     assert_deleted_then_restored("feedback", feedback.id, "restore", &manager).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_and_restoring_a_user_is_logged(app: Application) -> laravel::Result<()> {
     let admin = User::factory().role(Role::SuperAdmin).create().await?;
     let user = User::factory().role(Role::Staff).create().await?;
@@ -165,7 +165,7 @@ async fn deleting_and_restoring_a_user_is_logged(app: Application) -> laravel::R
     assert_deleted_then_restored("users", user.id, "restore", &admin).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn approving_feedback_is_logged_with_the_value_before_and_after(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let feedback = Feedback::factory().create().await?;
@@ -199,7 +199,7 @@ async fn approving_feedback_is_logged_with_the_value_before_and_after(app: Appli
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn approving_several_entries_logs_each_with_its_value_before_and_after(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     let first = Feedback::factory().create().await?;
@@ -235,7 +235,7 @@ fn field(entry: &Value, name: &str) -> Option<(Value, Value)> {
     Some((change["old"].clone(), change["new"].clone()))
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn creating_a_user_is_logged_with_the_person_and_the_new_values(app: Application) -> laravel::Result<()> {
     let admin = User::factory().role(Role::SuperAdmin).create().await?;
 
@@ -262,7 +262,7 @@ async fn creating_a_user_is_logged_with_the_person_and_the_new_values(app: Appli
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn making_a_booking_is_logged_under_the_person_who_made_it(app: Application) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
     let package = Package::factory().create().await?;
@@ -292,7 +292,7 @@ async fn making_a_booking_is_logged_under_the_person_who_made_it(app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn saving_the_site_settings_is_logged_with_each_value_before_and_after(app: Application) -> laravel::Result<()> {
     let manager = User::factory().role(Role::Manager).create().await?;
     create!(Setting::factory() { company_phone: "+60 1 111 1111" }).await?;
@@ -304,8 +304,7 @@ async fn saving_the_site_settings_is_logged_with_each_value_before_and_after(app
         .set(SiteSettings::tour_categories, vec!["Asia".to_string()])
         .set(SiteSettings::default_tour_days, 3)
         .set(SiteSettings::default_tour_nights, 2)
-        .set(SiteSettings::default_tour_active, true)
-        .set(SiteSettings::deposit_per_guest_sen, 20_000);
+        .set(SiteSettings::default_tour_active, true);
 
     app.halogen()
         .submit::<SettingsPage>(form)

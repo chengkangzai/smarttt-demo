@@ -43,7 +43,7 @@ fn invalid_field(error: &laravel::Error) -> String {
     format!("{error:?}")
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_copies_the_price_of_each_guest_from_the_database(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(5).await?;
     let staff = staff().await?;
@@ -67,7 +67,7 @@ async fn a_booking_copies_the_price_of_each_guest_from_the_database(_app: Applic
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_last_seat_is_sold_once_when_two_people_book_at_the_same_moment(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(1).await?;
     let (one, other) = (staff().await?, staff().await?);
@@ -89,7 +89,7 @@ async fn the_last_seat_is_sold_once_when_two_people_book_at_the_same_moment(_app
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn many_people_at_once_never_take_more_seats_than_a_price_has(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(3).await?;
     let people = [
@@ -112,7 +112,7 @@ async fn many_people_at_once_never_take_more_seats_than_a_price_has(_app: Applic
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deleted_booking_gives_its_seats_back_and_restoring_asks_for_them_again(
     _app: Application,
 ) -> laravel::Result<()> {
@@ -136,7 +136,7 @@ async fn a_deleted_booking_gives_its_seats_back_and_restoring_asks_for_them_agai
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn restoring_the_last_seat_twice_at_once_gives_it_to_one_booking(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(1).await?;
     let staff = staff().await?;
@@ -154,7 +154,7 @@ async fn restoring_the_last_seat_twice_at_once_gives_it_to_one_booking(_app: App
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn what_is_not_bookable_is_refused_and_nothing_is_written(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(5).await?;
     let (other_package, other_price) = departure(5).await?;
@@ -205,7 +205,7 @@ async fn what_is_not_bookable_is_refused_and_nothing_is_written(_app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_customers_booking_is_always_their_own_and_staff_may_pick_a_customer(
     _app: Application,
 ) -> laravel::Result<()> {
@@ -259,7 +259,7 @@ async fn a_customers_booking_is_always_their_own_and_staff_may_pick_a_customer(
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_card_number_in_a_text_is_refused_without_repeating_it(_app: Application) -> laravel::Result<()> {
     let (package, price) = departure(9).await?;
     let staff = staff().await?;
@@ -289,7 +289,7 @@ async fn a_card_number_in_a_text_is_refused_without_repeating_it(_app: Applicati
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_booking_too_large_to_add_up_is_refused(_app: Application) -> laravel::Result<()> {
     let package = Package::factory().create().await?;
     let price = create!(PackagePrice::factory() { package: &package, price_sen: 100_000_000_u32, seats: 100 }).await?;

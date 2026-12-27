@@ -9,6 +9,7 @@ use laravel::testing::prelude::*;
 /// A demo whose sessions live in the database, so a test can see a session id change or go away.
 fn demo_with_database_sessions() -> Application {
     app::testing::configure()
+        .with_env("AGENCY_FEATURES", "true")
         .with_env("DEMO_MODE", "true")
         .with_env("SESSION_DRIVER", "database")
         .create()

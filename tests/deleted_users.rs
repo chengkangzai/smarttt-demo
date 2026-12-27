@@ -22,7 +22,7 @@ async fn ask_for_a_link(app: &Application, email: &str) -> TestResponse {
     app.post("/admin/forgot-password").json(json!({ "email": email })).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deleted_user_cannot_sign_in(app: Application) -> laravel::Result<()> {
     let user = User::factory().role(Role::Manager).create().await?;
     log_in(&app, &user.email).await.assert_redirect_to("/admin");
@@ -32,7 +32,7 @@ async fn a_deleted_user_cannot_sign_in(app: Application) -> laravel::Result<()> 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn deleting_a_user_signs_them_out_where_they_are_signed_in(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let user = User::factory().role(Role::Manager).create().await?;
@@ -54,7 +54,7 @@ async fn deleting_a_user_signs_them_out_where_they_are_signed_in(app: Applicatio
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_deleted_user_gets_no_reset_email_and_the_form_answers_as_ever(app: Application) -> laravel::Result<()> {
     let user = User::factory().role(Role::Manager).create().await?;
     let gone = User::factory().role(Role::Manager).deleted().create().await?;
@@ -77,7 +77,7 @@ async fn a_deleted_user_gets_no_reset_email_and_the_form_answers_as_ever(app: Ap
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn an_email_held_by_a_deleted_user_is_a_validation_error_not_a_server_error(
     app: Application,
 ) -> laravel::Result<()> {

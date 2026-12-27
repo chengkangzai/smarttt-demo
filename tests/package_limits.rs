@@ -79,7 +79,7 @@ async fn said_after(app: &Application, user: &User, response: &laravel::testing:
         .text()
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_package_with_bookings_stays_and_says_why_even_when_the_bookings_are_deleted(
     app: Application,
 ) -> laravel::Result<()> {
@@ -132,7 +132,7 @@ async fn a_package_with_bookings_stays_and_says_why_even_when_the_bookings_are_d
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_package_with_bookings_cannot_move_to_another_tour(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let (live, in_the_trash) = (sold(1, false).await?, sold(1, true).await?);
@@ -185,7 +185,7 @@ async fn sold_nothing() -> laravel::Result<Sold> {
     sold(0, false).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_price_with_guests_cannot_be_removed_and_one_without_can(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let live = sold(2, false).await?;
@@ -240,7 +240,7 @@ async fn a_price_with_guests_cannot_be_removed_and_one_without_can(app: Applicat
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn the_seats_of_a_price_cannot_go_below_the_seats_taken(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let live = sold(3, false).await?;
@@ -281,7 +281,7 @@ async fn the_seats_of_a_price_cannot_go_below_the_seats_taken(app: Application) 
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn editing_a_package_without_touching_sold_rows_still_works(app: Application) -> laravel::Result<()> {
     let manager = manager().await?;
     let live = sold(3, false).await?;

@@ -39,7 +39,7 @@ fn a_customer_does_nothing_with_flights_and_the_others_everything() {
     }
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_user_with_the_switch_on_gets_the_answer_of_their_role(_app: Application) -> laravel::Result<()> {
     for role in ROLES {
         let user = User::factory().role(role).create().await?;
@@ -51,6 +51,20 @@ async fn a_user_with_the_switch_on_gets_the_answer_of_their_role(_app: Applicati
                     "{role:?} {area:?} {action:?}"
                 );
             }
+        }
+    }
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_not_even_a_super_admin_has_packages_or_flights(_app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+
+    assert!(admin.may(Area::Tours, Action::List));
+    for area in [Area::Packages, Area::Flights] {
+        for action in EVERYTHING {
+            assert!(!admin.may(area, action), "{area:?} {action:?}");
         }
     }
 

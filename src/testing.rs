@@ -14,6 +14,7 @@ pub fn configure() -> ApplicationBuilder {
 /// database runs every connection of a test in one transaction that never commits.
 pub fn without_refresh() -> ApplicationBuilder {
     crate::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_envs([
+        ("AGENCY_FEATURES", "false"),
         ("DEMO_MODE", "false"),
         ("APP_ENV", "testing"),
         ("APP_DEBUG", "true"),
@@ -33,7 +34,15 @@ pub fn without_refresh() -> ApplicationBuilder {
     ])
 }
 
-/// An application with the demo switched on.
+/// An application with the users and roles switched on, for `#[laravel::test(app = app::testing::with_agency_features)]`.
+pub fn with_agency_features() -> Application {
+    configure().with_env("AGENCY_FEATURES", "true").create()
+}
+
+/// An application with the demo switched on, and the users and roles it needs.
 pub fn with_demo_mode() -> Application {
-    configure().with_env("DEMO_MODE", "true").create()
+    configure()
+        .with_env("AGENCY_FEATURES", "true")
+        .with_env("DEMO_MODE", "true")
+        .create()
 }

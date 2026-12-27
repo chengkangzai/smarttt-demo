@@ -1,0 +1,43 @@
+name: Audit
+
+on:
+    schedule:
+        - cron: '0 1 * * 1' # Monday 09:00 in Malaysia
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    issues: write
+
+jobs:
+    audit:
+        name: Known vulnerabilities
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+
+            - uses: dtolnay/rust-toolchain@stable
+
+            - name: Install cargo-audit
+              run: cargo install cargo-audit --locked
+
+            - name: Check the Rust and npm packages
+              run: bin/check audit
+
+            - name: Open an issue
+              if: failure()
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TITLE: The weekly security check failed
+                  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+              run: |
+                  if grep -Fxq -- "$TITLE" <<< "$(gh issue list --limit 200 --json title --jq '.[].title')"; then
+                      exit 0
+                  fi
+                  gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" --body "What it found: $RUN_URL"

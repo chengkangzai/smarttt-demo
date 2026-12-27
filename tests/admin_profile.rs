@@ -22,13 +22,13 @@ async fn an_admin_changes_their_name_and_nothing_else_about_their_account(app: A
     assert!(!shown.contains(r#""name":"email""#), "the email can be edited: {shown}");
 
     panel
-        .submit::<ProfilePage>(FormData::new().set(Profile::name, "Smart Admin"))
+        .submit::<ProfilePage>(FormData::new().set(Profile::name, "Ashween Admin"))
         .acting_as(&admin)
         .await
         .assert_redirect();
 
     let saved = User::find_or_fail(admin.id).await?;
-    assert_eq!(saved.name, "Smart Admin");
+    assert_eq!(saved.name, "Ashween Admin");
     assert_eq!(saved.email, admin.email);
     assert!(saved.role == Some(Role::SuperAdmin) && saved.email_verified_at.is_some());
     Ok(())

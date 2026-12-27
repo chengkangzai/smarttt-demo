@@ -1,4 +1,5 @@
-//! The permission table's row "Activity log": Super Admin and Manager view it, nobody else does anything with it.
+//! The permission table's row "Activity log" of SPEC.md: Super Admin and Manager view it, nobody else does anything
+//! with it, and Ashween has none.
 
 use app::models::{Action, Area, Role, User};
 use laravel::testing::prelude::*;
@@ -29,7 +30,7 @@ fn only_super_admin_and_manager_view_the_log() {
     }
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn a_user_view_follows_the_role(_app: Application) -> laravel::Result<()> {
     for (role, expected) in [
         (Role::SuperAdmin, true),
@@ -40,6 +41,14 @@ async fn a_user_view_follows_the_role(_app: Application) -> laravel::Result<()> 
         let user = User::factory().role(role).create().await?;
         assert_eq!(user.may(Area::Activity, Action::View), expected, "{role:?}");
     }
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn ashween_has_no_activity_log_even_for_its_admin(_app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    assert!(!admin.may(Area::Activity, Action::View));
 
     Ok(())
 }

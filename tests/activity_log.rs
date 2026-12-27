@@ -1,4 +1,4 @@
-//! The panel's activity log.
+//! The panel's activity log: it writes with `AGENCY_FEATURES` on, and writes nothing with it off.
 
 use app::admin::resources::TourResource;
 use app::models::{ActivityEntry, Role, Setting, Tour, User};
@@ -42,8 +42,10 @@ async fn rename(app: &Application, user: &User, name: &str) -> laravel::Result<T
     Ok(tour)
 }
 
-#[laravel::test]
-async fn a_rename_is_logged_with_the_person_and_both_values(app: Application) -> laravel::Result<()> {
+#[laravel::test(app = app::testing::with_agency_features)]
+async fn with_agency_features_a_rename_is_logged_with_the_person_and_both_values(
+    app: Application,
+) -> laravel::Result<()> {
     let staff = User::factory().role(Role::Staff).create().await?;
     let tour = rename(&app, &staff, "Penang Island").await?;
 
@@ -57,6 +59,16 @@ async fn a_rename_is_logged_with_the_person_and_both_values(app: Application) ->
     let changes = entry["changes"].to_string();
     assert!(changes.contains(&tour.name), "the old name: {changes}");
     assert!(changes.contains("Penang Island"), "the new name: {changes}");
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_agency_features_nothing_is_written(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    rename(&app, &admin, "Penang Island").await?;
+
+    assert_eq!(entries().await?.len(), 0);
 
     Ok(())
 }

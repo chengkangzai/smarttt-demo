@@ -34,7 +34,7 @@ async fn leaving(day: civil::Date) -> laravel::Result<Package> {
     create!(Package::factory() { departs_on: day }).await
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn it_counts_today_through_the_thirtieth_day_in_malaysia_and_only_what_is_on_sale(
     app: Application,
 ) -> laravel::Result<()> {
@@ -57,13 +57,23 @@ async fn it_counts_today_through_the_thirtieth_day_in_malaysia_and_only_what_is_
     Ok(())
 }
 
-#[laravel::test]
+#[laravel::test(app = app::testing::with_agency_features)]
 async fn everyone_but_a_customer_sees_it(app: Application) -> laravel::Result<()> {
     for role in [Role::SuperAdmin, Role::Manager, Role::Staff, Role::Customer] {
         let user = User::factory().role(role).create().await?;
 
         assert_eq!(stat(&app, &user).await.is_some(), role != Role::Customer, "{role:?}");
     }
+
+    Ok(())
+}
+
+#[laravel::test]
+async fn without_the_switch_the_dashboard_is_as_it_was(app: Application) -> laravel::Result<()> {
+    let admin = User::factory().admin().create().await?;
+    leaving(laravel::time::today()).await?;
+
+    assert!(stat(&app, &admin).await.is_none());
 
     Ok(())
 }
