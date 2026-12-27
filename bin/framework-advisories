@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Checks the versions in Cargo.lock against the security advisories that Laravel Rust and Halogen publish.
+
+They publish on their own repositories. GitHub's shared database and RustSec can miss those or list them late, and
+Dependabot and `cargo audit` read only the shared ones.
+
+usage: bin/framework-advisories [Cargo.lock] [advisories.json]
+       With a file of advisories, it reads that instead of asking GitHub, as the tests do.
+"""
+import json
+import os
+import re
+import sys
+import urllib.request
+
+REPOSITORIES = ["laravel/rust-framework", "halogenhq/halogen"]
+
+
+def fetch(repository):
+    url = f"https://api.github.com/repos/{repository}/security-advisories?state=published&per_page=100"
+    while url:
+        request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+        if token := os.environ.get("GH_TOKEN"):
+            request.add_header("Authorization", f"Bearer {token}")
+        with urllib.request.urlopen(request, timeout=30) as response:
+            yield from json.load(response)
+            following = re.search(r'<([^>]+)>; rel="next"', response.headers.get("Link") or "")
+        url = following and following[1]
+
+
+def key(version):
+    """Orders versions as SemVer does: a pre-release comes before its release."""
+    match = re.fullmatch(r"v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?(?:\+.*)?", version.strip())
+    if not match:
+        raise ValueError(f"unknown version {version!r}")
+    parts = [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in (match[4] or "").split(".") if p]
+    return tuple(int(match[n] or 0) for n in (1, 2, 3)), match[4] is None, parts
+
+
+def affects(version, wanted):
+    """Whether a range such as `>= 0.3.0, < 0.6.2` holds the version. A range it can't read counts as a match."""
+    tests = {
+        "<": lambda a, b: a < b,
+        "<=": lambda a, b: a <= b,
+        ">": lambda a, b: a > b,
+        ">=": lambda a, b: a >= b,
+        "=": lambda a, b: a == b,
+    }
+    try:
+        for part in wanted.split(","):
+            operator, limit = re.fullmatch(r"\s*(<=|>=|<|>|=)?\s*(\S+)\s*", part).groups()
+            if not tests[operator or "="](key(version), key(limit)):
+                return False
+    except (AttributeError, ValueError):
+        pass
+    return True
+
+
+def main(lock="Cargo.lock", saved=None):
+    with open(lock, encoding="utf-8") as file:
+        installed = re.findall(r'^name = "([^"]+)"\nversion = "([^"]+)"', file.read(), re.M)
+    if saved:
+        with open(saved, encoding="utf-8") as file:
+            advisories = json.load(file)
+    else:
+        advisories = [advisory for repository in REPOSITORIES for advisory in fetch(repository)]
+
+    found = set()
+    for advisory in advisories:
+        if advisory.get("withdrawn_at"):
+            continue
+        for vulnerability in advisory.get("vulnerabilities") or []:
+            package = vulnerability.get("package") or {}
+            for name, version in installed:
+                if (package.get("ecosystem"), package.get("name")) == ("rust", name) and affects(
+                    version, vulnerability.get("vulnerable_version_range") or ""
+                ):
+                    fixed = vulnerability.get("patched_versions") or "none yet"
+                    found.add(
+                        f"{name} {version}: {advisory['summary']} "
+                        f"({advisory['severity']}, fixed in {fixed}) {advisory['ghsa_id']}"
+                    )
+
+    print("\n".join(sorted(found)) or f"No advisory of {' or '.join(REPOSITORIES)} affects the installed versions.")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))

@@ -9,7 +9,6 @@ use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::admin::resources::BookingResource;
 use crate::models::{
     Action as Permission, Area, Booking, BookingPolicy, Money, NewPayment, Payment, PaymentKind, PaymentMethod,
     PaymentPolicy, User,
@@ -94,7 +93,9 @@ macro_rules! record_payment {
         #[derive(Action)]
         pub struct $name;
 
-        impl Action<BookingResource> for $name {
+        impl Action for $name {
+            type Model = Booking;
+            type User = User;
             type Input = PaymentInput;
 
             fn definition(
@@ -156,7 +157,9 @@ record_payment!(
 #[derive(Action)]
 pub struct DeleteLatestPayment;
 
-impl Action<BookingResource> for DeleteLatestPayment {
+impl Action for DeleteLatestPayment {
+    type Model = Booking;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Booking, ()>) -> ActionDefinition<Booking, ()> {
@@ -195,7 +198,9 @@ impl Action<BookingResource> for DeleteLatestPayment {
 #[derive(Action)]
 pub struct RestoreBooking;
 
-impl Action<BookingResource> for RestoreBooking {
+impl Action for RestoreBooking {
+    type Model = Booking;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Booking, ()>) -> ActionDefinition<Booking, ()> {
@@ -220,7 +225,9 @@ impl Action<BookingResource> for RestoreBooking {
 #[derive(Action)]
 pub struct RestoreBookings;
 
-impl BulkAction<BookingResource> for RestoreBookings {
+impl BulkAction for RestoreBookings {
+    type Model = Booking;
+    type User = User;
     type Input = ();
 
     fn definition(definition: ActionDefinition<Booking>) -> ActionDefinition<Booking> {

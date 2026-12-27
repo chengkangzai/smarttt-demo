@@ -15,6 +15,7 @@ lint() { cargo clippy --all-targets --locked -- -D warnings; }
 audit() {
     local failed=0
     cargo audit || failed=1
+    bin/framework-advisories || failed=1
     npm audit --package-lock-only --audit-level=high || failed=1
     return "$failed"
 }

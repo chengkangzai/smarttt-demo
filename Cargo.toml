@@ -10,8 +10,8 @@ publish = false
 name = "app"
 
 [dependencies]
-halogen = "=0.6.0"
-halogen-react = "=0.6.0"
+halogen = "=0.8.0"
+halogen-react = "=0.8.0"
 lettre = { version = "=0.11.26", default-features = false, features = [
     "builder",
     "smtp-transport",
@@ -21,7 +21,7 @@ lettre = { version = "=0.11.26", default-features = false, features = [
     "webpki-roots",
 ] }
 krilla = { version = "=0.8.2", default-features = false, features = ["simple-text"] }
-laravel-rust = { version = "=0.5.0", features = ["database-mysql"] }
+laravel-rust = { version = "=0.7.0", features = ["database-mysql"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -35,6 +35,3 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
-
-[dev-dependencies]
-halogen = { version = "=0.6.0", features = ["contract-checks"] }

@@ -19,10 +19,12 @@ async fn entry(actor: &User, resource: &str, key: u64) -> laravel::Result<()> {
         panel: "/admin".to_owned(),
         resource: Some(resource.to_owned()),
         record_key: Some(key.to_string()),
+        record_title: None,
         event: "updated".to_owned(),
         batch: None,
         tenant: None,
         changes: vec![FieldChange {
+            labels: Default::default(),
             field: "name".to_owned(),
             label: None,
             old: Value::String("Before".into()),

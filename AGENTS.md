@@ -10,8 +10,8 @@ Ashween Travel is a real agency's live site. Smart TT is a made-up agency and a 
 
 Read the shipped docs for the exact installed versions. Never guess an API.
 
-- Laravel Rust: `~/.cargo/registry/src/*/laravel-rust-0.5.0/docs/*.md` (run `cargo fetch` first). Start with the `writing-laravel-rust-apps` skill.
-- Halogen has no docs in its crate. Use the tag that matches: `git clone --depth 1 -b v0.6.0 https://github.com/halogenhq/halogen /tmp/halogen`,
+- Laravel Rust: `~/.cargo/registry/src/*/laravel-rust-0.7.0/docs/*.md` (run `cargo fetch` first). Start with the `writing-laravel-rust-apps` skill.
+- Halogen has no docs in its crate. Use the tag that matches: `git clone --depth 1 -b v0.8.0 https://github.com/halogenhq/halogen /tmp/halogen`,
   then `docs/**/*.md` and the example app in `rust/examples/shop`.
 
 ## Project layout
@@ -51,6 +51,6 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `writing-laravel-rust-apps` — Locating version-matched framework docs, application structure, resource handlers, action functions, and Rust style.
 - `database-and-models` — Models, typed queries, relationships, forward-only migrations, schema builder, and factories.
 - `validation-and-input` — Typed request bodies (`Valid<T>`), query structs (`Query<T>`), authorization hooks, and custom rules.
-- `auth-and-authorization` — Session/request authentication, auth pages, `#[policy]` structs, and permission checks.
+- `auth-and-authorization` — Session/request authentication, two-factor authentication, personal access tokens, password confirmation, auth pages, `#[policy]` structs, and permission checks.
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `upgrading-laravel-rust` — Upgrading `laravel-rust` to the latest release and applying applicable changes from the bundled `docs/upgrade.md`.

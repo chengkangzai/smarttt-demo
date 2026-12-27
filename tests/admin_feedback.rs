@@ -323,10 +323,15 @@ async fn approving_several_entries_at_once_puts_them_on_the_home_page(app: Appli
 async fn the_view_page_is_titled_with_the_name_and_decides_while_reading(app: Application) -> laravel::Result<()> {
     let admin = User::factory().admin().create().await?;
     let named = create!(Feedback::factory() { name: Some("Ana Lee".to_string()), content: "Great trip" }).await?;
-    let nameless = create!(Feedback::factory() { name: None::<String>, content: "No name given" }).await?;
+    let nameless =
+        create!(Feedback::factory() { name: None::<String>, content: "No name given", is_listed: true }).await?;
     let panel = app.halogen();
 
-    for (entry, title) in [(&named, "Ana Lee"), (&nameless, "Anonymous")] {
+    // The page has the buttons that apply: a waiting entry can be approved, and an approved one taken off.
+    for (entry, title, buttons) in [
+        (&named, "Ana Lee", ["approve", "delete"]),
+        (&nameless, "Anonymous", ["unapprove", "delete"]),
+    ] {
         let page = panel
             .show::<FeedbackResource>(entry.id)
             .acting_as(&admin)
@@ -336,10 +341,9 @@ async fn the_view_page_is_titled_with_the_name_and_decides_while_reading(app: Ap
         let view = page.resource::<FeedbackResource>();
         view.assert_infolist_entry_exists(Feedback::is_listed)
             .assert_infolist_entry_exists(Feedback::created_at);
-        let actions = serde_json::to_string(&page.page().props["headerActions"]).unwrap();
-        for name in ["approve", "unapprove", "delete"] {
-            assert!(actions.contains(&format!("\"{name}\"")), "{actions}");
-        }
+        let actions = page.page().props["headerActions"].as_array().unwrap().clone();
+        let names: Vec<_> = actions.iter().map(|action| action["name"].as_str().unwrap()).collect();
+        assert_eq!(names, buttons, "{title}");
     }
     Ok(())
 }
