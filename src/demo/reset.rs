@@ -44,7 +44,7 @@ pub async fn run(dir: &Path) -> laravel::Result<usize> {
         ));
     }
 
-    let (export, files) = read_export(dir, dir).await?;
+    let (export, files) = read_export(dir).await?;
     upload_files(dir, &files).await?;
 
     db::transaction(async |_| {

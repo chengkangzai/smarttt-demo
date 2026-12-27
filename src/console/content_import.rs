@@ -163,16 +163,16 @@ pub(crate) struct Counts {
     deleted: usize,
 }
 
-/// Import the content exported from the old site. Rows that already exist are left alone.
+/// Import tours, feedback and settings from a directory. Rows that already exist are left alone.
 #[command("content:import")]
 pub async fn content_import(
-    /// The directory holding content.json and its files directory.
-    #[arg(long, default_value = "database/content")]
+    /// The directory holding content.json and the files it names.
+    #[arg(long, default_value = "database/demo")]
     path: PathBuf,
     console: &mut Console,
 ) -> laravel::Result<()> {
-    let (export, files) = read_export(&path, &path.join("files")).await?;
-    let uploaded = upload_files(&path.join("files"), &files).await?;
+    let (export, files) = read_export(&path).await?;
+    let uploaded = upload_files(&path, &files).await?;
 
     let (tours, highlights, feedback, setting_imported) = db::transaction(async |_| {
         let tours = import_tours(&export.tours).await?;
@@ -202,15 +202,15 @@ pub async fn content_import(
     Ok(())
 }
 
-/// Reads `content.json` from `dir` and checks that every file it refers to exists under `files`.
-pub(crate) async fn read_export(dir: &Path, files: &Path) -> laravel::Result<(Export, Vec<String>)> {
+/// Reads `content.json` from `dir` and checks that every file it refers to exists there.
+pub(crate) async fn read_export(dir: &Path) -> laravel::Result<(Export, Vec<String>)> {
     let json = tokio::fs::read(dir.join("content.json"))
         .await
         .map_err(|error| laravel::Error::msg(format!("Cannot read {}: {error}", dir.join("content.json").display())))?;
     let export: Export = serde_json::from_slice(&json)?;
 
     let referenced = referenced_files(&export)?;
-    check_files_exist(files, &referenced).await?;
+    check_files_exist(dir, &referenced).await?;
 
     Ok((export, referenced))
 }

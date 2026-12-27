@@ -229,7 +229,7 @@ chatbot, Microsoft login, registration, activity log, currency, time zone, site 
 Every behaviour starts with a failing test: a red commit, then a green commit, both in the PR. Never weaken, skip or delete a test.
 
 - `cargo test`: feature tests against MySQL.
-- `npm run test:visual -- <url>`: full-page screenshots at 390, 768 and 1440px against `tests/visual/baseline`, taken from the old site.
+- `npm run test:visual -- <url>`: full-page screenshots at 390, 768 and 1440px against `tests/visual/baseline`, taken from the live design with the sample content.
   Home, search and 3 tours in English, home in Malay and Chinese. At most 5% of pixels may differ, and a height difference counts as
   different pixels. The random home hero is replaced with a fixed photo on both sides. Nothing is masked.
 

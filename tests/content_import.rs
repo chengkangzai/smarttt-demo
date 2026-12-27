@@ -71,7 +71,8 @@ async fn the_content_is_imported_with_its_ids_and_files(app: Application) -> lar
     assert_eq!(bali.thumbnail_path.as_deref(), Some("photos/bali-gate.jpg"));
     assert_eq!(bali.created_at.to_string(), "2026-11-02T09:00:00Z");
     disk.assert_exists("photos/bali-gate.jpg").await;
-    disk.assert_exists("itineraries/bali-temples-and-rice-terraces.pdf").await;
+    disk.assert_exists("itineraries/bali-temples-and-rice-terraces.pdf")
+        .await;
 
     let setting = Setting::current().await?;
     assert_eq!(setting.site_name, "Smart TT");
@@ -229,7 +230,14 @@ async fn the_import_gives_category_names_and_the_four_tour_settings(app: Applica
             .into_iter()
             .map(|row| Ok((row.try_get::<String>("category")?, row.try_get::<i64>("total")?)))
             .collect::<laravel::Result<Vec<_>>>()?;
-    assert_eq!(categories, [("Asia".to_string(), 1), ("Europe".to_string(), 5), ("Southeast Asia".to_string(), 4)]);
+    assert_eq!(
+        categories,
+        [
+            ("Asia".to_string(), 1),
+            ("Europe".to_string(), 5),
+            ("Southeast Asia".to_string(), 4)
+        ]
+    );
 
     let row = laravel::db::query!(
         "SELECT tour_categories, default_tour_days, default_tour_nights, default_tour_active FROM settings"
